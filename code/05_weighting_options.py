@@ -12,7 +12,7 @@ act=D[D.active]
 rows=[]
 for k,w in OPT.items():
     w=np.array(w)/100
-    D[k]=(D[COMP].values@w).round(1)
+    D[k]=D[COMP].values@w  # unrounded, so zone cut-offs match the dashboard exactly
     bt=V[COMP].values@w
     a_=auc(pd.Series(bt),pd.Series(~D.active.values))
     for g,rd in CUTS:

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freshworks Customer Health Dashboard | LCSAI WAI | Himanshu Rai</title>
+<script src="assets/chart.umd.min.js"></script>
+<style>
+:root{color-scheme:light;--page:#f6f7f9;--surface:#ffffff;--ink:#191919;--ink2:#5f6368;--grid:#e7e7e7;--line:#dcdfe4;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;--accent:#1f3864}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--accent);color:#fff;padding:22px 28px 18px}
+header h1{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em}
+header p{margin:4px 0 0;opacity:.85;font-size:13px}
+.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:2px 10px;font-size:12px;margin-top:10px;margin-right:6px}
+main{max-width:1320px;margin:0 auto;padding:20px 24px 40px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--ink2)}
+.kpi .v{font-size:24px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11.5px;color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h2{font-size:15px;margin:0 0 2px;font-weight:650}
+.card .sub{font-size:12.5px;color:var(--ink2);margin:0 0 12px}
+.model{display:grid;grid-template-columns:360px 1fr;gap:18px;margin-bottom:18px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.presets button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.presets button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sl{margin:10px 0}
+.sl label{display:flex;justify-content:space-between;font-size:13px}
+.sl label b{font-variant-numeric:tabular-nums}
+.sl input{width:100%;accent-color:var(--accent)}
+.sl .hint{font-size:11.5px;color:var(--ink2)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.zone{border-radius:10px;padding:12px;border:1px solid var(--line);position:relative;overflow:hidden}
+.zone:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+.zone.g:before{background:var(--good)}.zone.y:before{background:var(--warn)}.zone.r:before{background:var(--crit)}
+.zone .n{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums}
+.zone .t{font-size:13px;font-weight:600}
+.zone .a{font-size:12px;color:var(--ink2)}
+.ico{display:inline-block;width:16px;text-align:center;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--page);border-radius:8px;padding:10px 12px}
+.stat .l{font-size:12px;color:var(--ink2)}.stat .v{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:18px}
+.chart{position:relative;height:280px}
+.insight{font-size:12.5px;color:var(--ink);background:var(--page);border-radius:8px;padding:8px 10px;margin-top:10px}
+.insight b{font-weight:650}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.filters select,.filters input{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px;background:#fff}
+.tablewrap{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{position:sticky;top:0;background:#f0f2f5;text-align:left;padding:7px 8px;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid #f0f0f0;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:hover td{background:#f7f9fc;cursor:pointer}
+tr.sel td{background:#eaf2fd}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600}
+.pill.g{background:#e3f6e6;color:#0b6b1b}.pill.y{background:#fff3d6;color:#7a5500}.pill.r{background:#fde4e4;color:#a12425}.pill.c{background:#eee;color:#555}
+.drill{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:12.5px}
+.facts div span{color:var(--ink2)}
+.verb{font-style:italic;color:var(--ink2);margin-top:8px;font-size:12.5px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);margin-bottom:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+footer{font-size:12px;color:var(--ink2);max-width:1320px;margin:0 auto;padding:0 24px 40px}
+footer h3{font-size:13px;color:var(--ink);margin:16px 0 4px}
+a{color:#1b64be}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.model,.grid,.drill{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>Freshworks Inc. — Customer Health Dashboard</h1>
+<p>Customer success analytics for a 100-customer Freshworks book (Freshdesk, Freshdesk Omni, Freshservice, Freddy AI) · snapshot 30 Nov 2026</p>
+<span class="badge">Himanshu Rai · XW013-25 · IIM Ranchi EMBA 2025–27</span><span class="badge">LCSAI Working with AI · Prof. Shilpi Saxena</span><span class="badge">Synthetic data calibrated to Freshworks' reported NRR (104%)</span>
+</header>
+<main>
+<section class="kpis" id="kpis"></section>
+
+<section class="model">
+ <div class="card">
+  <h2>Health-score model</h2>
+  <p class="sub">Move the sliders to change the weights and zone cut-offs. Every chart and the customer list update live.</p>
+  <div class="presets" id="presets">
+   <button data-p="A" class="on">A · Balanced (default)</button><button data-p="B">B · Outcome-led</button><button data-p="C">C · Early-warning</button>
+  </div>
+  <div id="sliders"></div>
+  <hr>
+  <div class="sl"><label>Green zone: score ≥ <b id="gv">70</b></label><input type="range" id="gcut" min="55" max="90" value="70"></div>
+  <div class="sl"><label>Red zone: score &lt; <b id="rv">50</b></label><input type="range" id="rcut" min="30" max="65" value="50"><div class="hint">Yellow sits between the two cut-offs.</div></div>
+ </div>
+ <div class="card">
+  <h2>Result for the 92 active customers</h2>
+  <p class="sub">Zones show who needs attention; the back-test shows whether the model would have flagged the 8 customers who churned.</p>
+  <div class="zones" id="zones"></div>
+  <div class="stats" id="stats"></div>
+  <div class="insight" id="modelnote"></div>
+  <h2 style="margin-top:16px">Score distribution</h2><p class="sub">Active customers per 10-point band, coloured by zone (live)</p><div class="chart" style="height:210px"><canvas id="c0"></canvas></div>
+ </div>
+</section>
+
+<section class="grid">
+ <div class="card"><h2>1 · Health zones by segment</h2><p class="sub">Active customers in each zone (live)</p><div class="legend"><span><i style="background:var(--good)"></i>✓ Green</span><span><i style="background:var(--warn)"></i>! Yellow</span><span><i style="background:var(--crit)"></i>✕ Red</span></div><div class="chart" style="height:250px"><canvas id="c1"></canvas></div><div class="insight" id="i1"></div></div>
+ <div class="card"><h2>2 · Health score vs account value</h2><p class="sub">Each dot is an active customer; current ARR on a log scale (live). Click a dot to open it below.</p><div class="legend"><span><i style="background:var(--good)"></i>✓ Green</span><span><i style="background:var(--warn)"></i>! Yellow</span><span><i style="background:var(--crit)"></i>✕ Red</span></div><div class="chart" style="height:250px"><canvas id="c2"></canvas></div><div class="insight" id="i2"></div></div>
+ <div class="card"><h2>3 · Net revenue retention by segment</h2><p class="sub">Customers whose first renewal has fallen due (56)</p><div class="chart"><canvas id="c3"></canvas></div><div class="insight"><b>Only mid-market is growing.</b> Its 126% NRR carries the book to 104%; SMB and enterprise are both below 100%, so the book depends on one segment.</div></div>
+ <div class="card"><h2>4 · Onboarding predicts renewal</h2><p class="sub">Average onboarding effectiveness index (0–100) by first-renewal outcome</p><div class="chart"><canvas id="c4"></canvas></div><div class="insight"><b>The first 90 days matter.</b> Churned customers scored 39 on onboarding against 75 for those who expanded. Weak onboarding is the earliest warning the data offers.</div></div>
+ <div class="card"><h2>5 · What customers raise tickets about</h2><p class="sub">Support tickets by category and segment (885)</p><div class="legend"><span><i style="background:var(--s1)"></i>SMB</span><span><i style="background:var(--s2)"></i>Mid-market</span><span><i style="background:var(--s3)"></i>Enterprise</span></div><div class="chart"><canvas id="c5"></canvas></div><div class="insight"><b>Integrations and bugs are a third of all tickets</b> (140 + 163) and spread across every segment, a stability problem no single CS model can fix alone.</div></div>
+ <div class="card"><h2>6 · Customer value by segment</h2><p class="sub">Average expected, experienced and relationship value (0–100, student's own value model)</p><div class="legend"><span><i style="background:var(--s1)"></i>Expected</span><span><i style="background:var(--s2)"></i>Experienced</span><span><i style="background:var(--s3)"></i>Relationship</span></div><div class="chart"><canvas id="c6"></canvas></div><div class="insight"><b>SMB customers experience the least value</b> (39 experienced, 39 relationship) even though they go live fastest; enterprise leads on all three.</div></div>
+</section>
+
+<section class="card" style="margin-bottom:18px">
+ <h2>7 · Customer list and drill-down</h2>
+ <p class="sub">Filter, sort by any column, and click a row to see that customer's profile against its segment.</p>
+ <div class="filters">
+  <select id="fz"><option value="">All zones</option><option>Green</option><option>Yellow</option><option>Red</option><option>Churned</option></select>
+  <select id="fs"><option value="">All segments</option><option>SMB</option><option>Mid-market</option><option>Enterprise</option></select>
+  <input id="fq" placeholder="Search name or ID">
+  <span id="fcount" style="font-size:12px;color:var(--ink2)"></span>
+ </div>
+ <div class="tablewrap"><table id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
+ <hr>
+ <div class="drill"><div><h2 id="dtitle">Select a customer</h2><p class="sub" id="dsub"></p><div class="facts" id="dfacts"></div><div class="verb" id="dverb"></div></div><div><div class="legend"><span><i style="background:var(--s1)"></i>This customer</span><span><i style="background:#9aa0a6"></i>Segment average</span></div><div class="chart" style="height:260px"><canvas id="c7"></canvas></div></div></div>
+</section>
+</main>
+<footer>
+<h3>How the health score works</h3>
+Four components, each 0–100. <b>Value realisation</b>: 60% SLA attainment after onboarding + 40% go-live speed vs segment median. <b>Adoption</b>: 50% seat activation on the core feature + 50% share of available features used. <b>Support health</b>: inverted friction from ticket intensity per agent, escalations, SLA breaches and reopens. <b>Relationship</b>: latest NPS (40%), CSAT (35%), renewal outcome (25%). Health = weighted average; default weights 25% each, green ≥ 70, red &lt; 50 (student's decision). <b>Back-test AUC</b> recomputes the score without renewal outcome and seat activation (both are zero once a customer leaves) and measures how often a churned customer scores below a retained one (0.5 = chance, 1.0 = perfect).
+<h3>Data and AI use</h3>
+Customer-level data is synthetic (Freshworks does not publish it), simulated with AI and calibrated to Freshworks' public figures: NRR 104% (Q3 2026 results), list prices and plan features from freshworks.com. The sample is stratified (45 SMB / 40 mid-market / 15 enterprise), so segment shares describe the sample, not Freshworks' SMB-heavy base. Claude (Anthropic) was used for simulation, code and this dashboard; customer value logic and strategy were done without AI, as the assignment requires. Every prompt is in the prompt logbook. Code and data: <a href="https://github.com/CodeOpsDynamics/freshworks-customer-health">github.com/CodeOpsDynamics/freshworks-customer-health</a>.
+</footer>
+<script>
+const DATA=__DATA__;
+const C=DATA.c, AGG=DATA.agg;
+const COMP=[['vr','Value realisation','Did they reach the outcome they bought?'],['ad','Adoption','Are seats active and features used?'],['sh','Support health','How little friction do they hit?'],['rel','Relationship','NPS, CSAT and renewal outcome']];
+const PRESETS={A:[25,25,25,25],B:[35,20,15,30],C:[20,35,25,20]};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const ZC={Green:css('--good'),Yellow:css('--warn'),Red:css('--crit')};
+const SEG=['SMB','Mid-market','Enterprise'], SC=[css('--s1'),css('--s2'),css('--s3')];
+let W=[...PRESETS.A], G=70, Rc=50, selected=null;
+const fmt$=x=>x>=1e6?'$'+(x/1e6).toFixed(2)+'M':x>=1e3?'$'+Math.round(x/1e3)+'k':'$'+x;
+Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.font.size=12;Chart.defaults.color=css('--ink2');
+Chart.defaults.plugins.legend.display=false;Chart.defaults.plugins.tooltip.backgroundColor='#191919';Chart.defaults.plugins.tooltip.padding=8;
+const gridC=css('--grid');
+// sliders
+const sl=document.getElementById('sliders');
+COMP.forEach(([k,l,h],i)=>{sl.insertAdjacentHTML('beforeend',`<div class="sl"><label>${l}<b id="w${i}v"></b></label><input type="range" min="0" max="50" value="${W[i]}" id="w${i}"><div class="hint">${h}</div></div>`)});
+function score(c,w,bt){const v=[c.vr,bt?c.ad_bt:c.ad,c.sh,bt?c.rel_bt:c.rel];const s=w.reduce((a,b)=>a+b,0)||1;return v.reduce((a,x,i)=>a+x*w[i],0)/s}
+function zone(c){if(!c.active)return 'Churned';return c.h>=G?'Green':c.h<Rc?'Red':'Yellow'}
+function auc(){const s=C.map(c=>({b:!c.active,v:score(c,W,true)}));const bad=s.filter(x=>x.b),good=s.filter(x=>!x.b);let n=0;bad.forEach(b=>good.forEach(g=>{n+=b.v<g.v?1:b.v===g.v?.5:0}));return n/(bad.length*good.length)}
+function base(){return C.map(c=>{const h=score(c,PRESETS.A,false);return c.active?(h>=70?'Green':h<50?'Red':'Yellow'):'Churned'})}
+const BASE=base();
+// KPIs
+function kpis(){const act=C.filter(c=>c.active),arr=C.reduce((a,c)=>a+c.arr,0),red=act.filter(c=>c.z==='Red');
+document.getElementById('kpis').innerHTML=[
+['Customers',C.length,`${act.length} active · 8 churned`],['Current ARR',fmt$(arr),'Sum across the book'],['Net revenue retention',AGG.nrr_book+'%','Calibrated to Freshworks Q3 2026'],['Gross revenue retention',AGG.grr+'%','No expansion credit'],['Relationship NPS',AGG.nps,'140 valid responses'],['ARR in red zone',fmt$(red.reduce((a,c)=>a+c.arr,0)),`${red.length} accounts (live)`]
+].map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('')}
+// charts
+const c1=new Chart(document.getElementById('c1'),{type:'bar',data:{labels:SEG,datasets:['Green','Yellow','Red'].map(z=>({label:z,data:[0,0,0],backgroundColor:ZC[z],borderColor:'#fff',borderWidth:{left:2},borderRadius:0,barThickness:26}))},options:{indexAxis:'y',maintainAspectRatio:false,scales:{x:{stacked:true,grid:{color:gridC},title:{display:true,text:'Active customers'}},y:{stacked:true,grid:{display:false}}}}});
+const c2=new Chart(document.getElementById('c2'),{type:'scatter',data:{datasets:[{data:[],pointRadius:5,pointHoverRadius:7,pointBorderColor:'#fff',pointBorderWidth:1.5}]},options:{maintainAspectRatio:false,scales:{x:{type:'logarithmic',title:{display:true,text:'Current ARR (USD, log scale)'},grid:{color:gridC},ticks:{callback:v=>[1e3,1e4,1e5,1e6].includes(v)?fmt$(v):''}},y:{min:0,max:100,title:{display:true,text:'Health score'},grid:{color:gridC}}},plugins:{tooltip:{callbacks:{label:x=>{const c=x.raw.c;return `${c.id} ${c.name} (${c.seg}) · health ${c.h.toFixed(0)} · ${fmt$(c.arr)}`}}}},onClick:(e,el)=>{if(el.length)select(c2.data.datasets[0].data[el[0].index].c.id)}}});
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:SEG,datasets:[{data:SEG.map(s=>AGG.nrr[s]),backgroundColor:SC,borderRadius:4,borderSkipped:'start',barThickness:46}]},options:{maintainAspectRatio:false,scales:{y:{min:0,max:140,grid:{color:gridC},title:{display:true,text:'NRR (%)'}},x:{grid:{display:false}}},plugins:{tooltip:{callbacks:{label:x=>x.raw+'% NRR'}}}},plugins:[{id:'ref',afterDraw(ch){const y=ch.scales.y,ctx=ch.ctx,a=ch.chartArea;[[100,'100% (break-even)'],[104,'104% book']].forEach(([v,t],i)=>{const py=y.getPixelForValue(v);ctx.save();ctx.strokeStyle=i?'#191919':'#9aa0a6';ctx.setLineDash(i?[]:[4,4]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();const m=ch.getDatasetMeta(0).data,gx=(m[0].x+m[1].x)/2;ctx.fillStyle=css('--ink2');ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText(t,gx,i?py-5:py+13);ctx.restore()})}},{id:'lab',afterDatasetsDraw(ch){const ctx=ch.ctx;ch.getDatasetMeta(0).data.forEach((b,i)=>{ctx.save();ctx.fillStyle='#fff';ctx.font='600 12px sans-serif';ctx.textAlign='center';ctx.fillText(ch.data.datasets[0].data[i]+'%',b.x,b.y+18);ctx.restore()})}}]});
+const RO=['Expanded','Renewed','Renewal upcoming','Contracted','Churned'];
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:RO,datasets:[{data:RO.map(k=>AGG.oei_ren[k]),backgroundColor:css('--s1'),borderRadius:4,borderSkipped:'start',barThickness:40}]},options:{maintainAspectRatio:false,scales:{y:{min:0,max:100,grid:{color:gridC},title:{display:true,text:'Onboarding index'}},x:{grid:{display:false}}},plugins:{tooltip:{callbacks:{label:x=>'Average index '+x.raw}}}},plugins:[{id:'lab',afterDatasetsDraw(ch){const ctx=ch.ctx;ch.getDatasetMeta(0).data.forEach((b,i)=>{ctx.save();ctx.fillStyle=css('--ink');ctx.font='600 12px sans-serif';ctx.textAlign='center';ctx.fillText(ch.data.datasets[0].data[i].toFixed(0),b.x,b.y-6);ctx.restore()})}}]});
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:AGG.cats.labels,datasets:SEG.map((s,i)=>({label:s,data:AGG.cats[s],backgroundColor:SC[i],borderColor:'#fff',borderWidth:{left:2},barThickness:18}))},options:{indexAxis:'y',maintainAspectRatio:false,scales:{x:{stacked:true,grid:{color:gridC},title:{display:true,text:'Tickets'}},y:{stacked:true,grid:{display:false}}}}});
+const segAvg=(s,k)=>{const a=C.filter(c=>c.seg===s&&c[k]!=null);return a.reduce((x,c)=>x+c[k],0)/a.length};
+new Chart(document.getElementById('c6'),{type:'bar',data:{labels:SEG,datasets:[['ev','Expected'],['xv','Experienced'],['rv','Relationship']].map(([k,l],i)=>({label:l,data:SEG.map(s=>+segAvg(s,k).toFixed(1)),backgroundColor:SC[i],borderRadius:4,borderSkipped:'start',borderColor:'#fff',borderWidth:{left:2,right:2}}))},options:{maintainAspectRatio:false,scales:{y:{min:0,max:100,grid:{color:gridC},title:{display:true,text:'Value score'}},x:{grid:{display:false}}}}});
+const c7=new Chart(document.getElementById('c7'),{type:'radar',data:{labels:COMP.map(c=>c[1]),datasets:[{label:'Customer',data:[0,0,0,0],borderColor:css('--s1'),backgroundColor:'rgba(37,125,224,.15)',borderWidth:2,pointRadius:4},{label:'Segment average',data:[0,0,0,0],borderColor:'#9aa0a6',backgroundColor:'rgba(154,160,166,.08)',borderWidth:2,borderDash:[4,4],pointRadius:3}]},options:{maintainAspectRatio:false,scales:{r:{min:0,max:100,ticks:{stepSize:25,backdropColor:'transparent'},grid:{color:gridC},angleLines:{color:gridC}}}}});
+const BINS=['0–9','10–19','20–29','30–39','40–49','50–59','60–69','70–79','80–89','90–100'];
+const c0=new Chart(document.getElementById('c0'),{type:'bar',data:{labels:BINS,datasets:['Green','Yellow','Red'].map(z=>({label:z,data:BINS.map(()=>0),backgroundColor:ZC[z],borderColor:'#fff',borderWidth:{top:2},borderRadius:0}))},options:{maintainAspectRatio:false,scales:{x:{stacked:true,grid:{display:false},title:{display:true,text:'Health score'}},y:{stacked:true,grid:{color:gridC},title:{display:true,text:'Customers'},ticks:{precision:0}}}}});
+// table
+const COLS=[['id','ID'],['name','Customer'],['seg','Segment'],['z','Zone'],['h','Health'],['vr','Value'],['ad','Adoption'],['sh','Support'],['rel','Relationship'],['oei','Onboarding'],['arr','ARR'],['status','Renewal']];
+let sortK='h',sortD=1;
+document.querySelector('#tbl thead tr').innerHTML=COLS.map(([k,l])=>`<th data-k="${k}">${l}</th>`).join('');
+document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:1;sortK=k;table()});
+const pill=z=>`<span class="pill ${({Green:'g',Yellow:'y',Red:'r',Churned:'c'})[z]}">${({Green:'✓',Yellow:'!',Red:'✕',Churned:'–'})[z]} ${z}</span>`;
+function table(){const fz=fzEl.value,fs=fsEl.value,q=fqEl.value.toLowerCase();
+const rows=C.filter(c=>(!fz||c.z===fz)&&(!fs||c.seg===fs)&&(!q||(c.name+c.id).toLowerCase().includes(q))).sort((a,b)=>{const x=a[sortK],y=b[sortK];return (typeof x==='string'?x.localeCompare(y):(x??-1)-(y??-1))*sortD});
+document.getElementById('fcount').textContent=rows.length+' customers';
+document.querySelector('#tbl tbody').innerHTML=rows.map(c=>`<tr data-id="${c.id}" class="${c.id===selected?'sel':''}"><td>${c.id}</td><td>${c.name}</td><td>${c.seg}</td><td>${pill(c.z)}</td><td><b>${c.h.toFixed(0)}</b></td><td>${c.vr.toFixed(0)}</td><td>${c.ad.toFixed(0)}</td><td>${c.sh.toFixed(0)}</td><td>${c.rel.toFixed(0)}</td><td>${c.oei.toFixed(0)}</td><td>${fmt$(c.arr)}</td><td>${c.status}</td></tr>`).join('');
+document.querySelectorAll('#tbl tbody tr').forEach(tr=>tr.onclick=()=>select(tr.dataset.id))}
+const fzEl=document.getElementById('fz'),fsEl=document.getElementById('fs'),fqEl=document.getElementById('fq');[fzEl,fsEl].forEach(e=>e.onchange=table);fqEl.oninput=table;
+function select(id){selected=id;const c=C.find(x=>x.id===id);
+document.getElementById('dtitle').innerHTML=`${c.id} · ${c.name} ${pill(c.z)}`;
+document.getElementById('dsub').textContent=`${c.seg} · ${c.ind} · ${c.ctry} · ${c.csm} · goal: ${c.goal}`;
+const f=[['Health score',c.h.toFixed(0)+' / 100'],['Current ARR',fmt$(c.arr)+' (start '+fmt$(c.arr0)+')'],['Renewal',c.status+(c.reason?' — '+c.reason:'')],['Days to go-live',c.ttfv],['Features used in first 90 days',c.ad90+'%'],['Tickets in first 90 days',c.t90],['SLA breach rate',c.breach+'%'],['Seat activation (last 30 days)',c.seat+'%'],['Latest NPS',c.nps??'no response'],['Onboarding index',c.oei.toFixed(0)],['Value: expected / experienced / relationship',`${c.ev.toFixed(0)} / ${c.xv.toFixed(0)} / ${c.rv.toFixed(0)}`]];
+document.getElementById('dfacts').innerHTML=f.map(([k,v])=>`<div><span>${k}</span><br><b>${v}</b></div>`).join('');
+document.getElementById('dverb').textContent=c.verb?'Latest survey comment: “'+c.verb+'”':'';
+c7.data.datasets[0].data=COMP.map(([k])=>c[k]);c7.data.datasets[1].data=COMP.map(([k])=>+segAvg(c.seg,k).toFixed(1));c7.update();table()}
+// update loop
+function update(){COMP.forEach((_,i)=>{W[i]=+document.getElementById('w'+i).value});const s=W.reduce((a,b)=>a+b,0)||1;COMP.forEach((_,i)=>document.getElementById('w'+i+'v').textContent=Math.round(W[i]/s*100)+'%');
+G=+gcut.value;Rc=Math.min(+rcut.value,G-1);rcut.value=Rc;gv.textContent=G;rv.textContent=Rc;
+C.forEach(c=>{c.h=score(c,W,false);c.z=zone(c)});
+const act=C.filter(c=>c.active),Z={Green:[],Yellow:[],Red:[]};act.forEach(c=>Z[c.z].push(c));
+document.getElementById('zones').innerHTML=[['Green','g','✓','Healthy'],['Yellow','y','!','Watch'],['Red','r','✕','At risk']].map(([z,k,ic,t])=>`<div class="zone ${k}"><div class="t"><span class="ico">${ic}</span>${z} · ${t}</div><div class="n">${Z[z].length}</div><div class="a">${fmt$(Z[z].reduce((a,c)=>a+c.arr,0))} ARR</div></div>`).join('');
+const A=auc(),changed=C.filter((c,i)=>c.z!==BASE[i]).length;
+const ch=C.filter(c=>!c.active).map(c=>score(c,W,true)),ret=C.filter(c=>c.active).map(c=>score(c,W,true)),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+document.getElementById('stats').innerHTML=`<div class="stat"><div class="l">Back-test AUC (churn)</div><div class="v">${A.toFixed(2)}</div></div><div class="stat"><div class="l">Avg score: churned vs retained</div><div class="v">${avg(ch).toFixed(0)} vs ${avg(ret).toFixed(0)}</div></div><div class="stat"><div class="l">Zone changes vs default</div><div class="v">${changed}</div></div>`;
+const isA=W.join()===PRESETS.A.join()&&G===70&&Rc===50;
+document.getElementById('modelnote').innerHTML=isA?'<b>Default (student\'s choice):</b> equal weights, green ≥ 70, red &lt; 50. The three presets separate churners almost equally (AUC 0.82–0.85), so no component earns extra weight; 9 red accounts is a workload a CS team can act on.':`<b>Custom setting.</b> ${changed} customers change zone against the default. Compare the AUC: if it barely moves, the extra complexity isn't buying better prediction.`;
+c0.data.datasets.forEach(d=>{d.data=BINS.map((_,i)=>act.filter(c=>c.z===d.label&&Math.min(9,Math.floor(c.h/10))===i).length)});c0.update();
+c1.data.datasets.forEach(d=>d.data=SEG.map(s=>act.filter(c=>c.seg===s&&c.z===d.label).length));c1.update();
+c2.data.datasets[0].data=act.map(c=>({x:c.arr,y:c.h,c}));c2.data.datasets[0].pointBackgroundColor=act.map(c=>ZC[c.z]);c2.update();
+const red=Z.Red;const rs=SEG.map(s=>[s,red.filter(c=>c.seg===s).length]).filter(x=>x[1]);
+document.getElementById('i1').innerHTML=`<b>${red.length} red accounts:</b> ${rs.map(x=>x[1]+' '+x[0]).join(', ')||'none'}. Most at-risk accounts are small, but the red zone still holds ${fmt$(red.reduce((a,c)=>a+c.arr,0))} of ARR.`;
+const big=act.filter(c=>c.z!=='Green').sort((a,b)=>b.arr-a.arr)[0];
+document.getElementById('i2').innerHTML=big?`<b>Watch the top-right of the warning zones.</b> The largest non-green account is ${big.id} (${big.seg}, ${fmt$(big.arr)}, health ${big.h.toFixed(0)}): one account like this outweighs dozens of red SMBs.`:'All active customers are green under this setting.';
+kpis();table();if(selected)select(selected)}
+document.querySelectorAll('#sliders input,#gcut,#rcut').forEach(e=>e.oninput=()=>{document.querySelectorAll('#presets button').forEach(b=>b.classList.remove('on'));update()});
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{PRESETS[b.dataset.p].forEach((v,i)=>document.getElementById('w'+i).value=v);gcut.value=70;rcut.value=50;document.querySelectorAll('#presets button').forEach(x=>x.classList.toggle('on',x===b));update()});
+const gcut=document.getElementById('gcut'),rcut=document.getElementById('rcut'),gv=document.getElementById('gv'),rv=document.getElementById('rv');
+update();select(C.filter(c=>c.active).sort((a,b)=>b.arr-a.arr).find(c=>c.z!=='Green').id);
+</script>
+</body>
+</html>
