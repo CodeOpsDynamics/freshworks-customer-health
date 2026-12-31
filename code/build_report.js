@@ -98,8 +98,8 @@ const toc = [
   gap(300),
   new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: 'Submission folder LCSAI_XW013-25_Himanshu_Rai', bold: true, font: F, size: 22 })] }),
   ...['01_Research_Report_Himanshu_Rai (this report: Part A pages 1–5, Part B pages 6–8, then references, prompt logbook and appendix index)',
-    '02_Video_Presentation_Himanshu_Rai (1–2 minute video)',
-    '03_Appendices_Himanshu_Rai (datasets .xlsx, goal map, value table, onboarding index, dashboard insights, Step 6 table)'].map(t => B(t)),
+    '02_Video_Presentation_Himanshu_Rai (1–2 minute video, plus the slide deck with and without speaker notes)',
+    '03_Appendices_Himanshu_Rai (datasets .xlsx, goal map, value table, onboarding index, dashboard insights, Step 6 table)', '04_Interactive_Dashboard_Himanshu_Rai (self-contained HTML; also live online)'].map(t => B(t)),
   new Paragraph({ spacing: { before: 120 }, children: runs('Format: Times New Roman 12, 1.5 line spacing, 1-inch margins, justified, APA 7th edition. Tables and captions use 9.5–10 pt for fit.', { size: 20, italics: true }) }),
 ];
 
@@ -130,7 +130,7 @@ const partA = [
   H2('5.2 Customer value (Step 3, my own logic, no AI)'),
   P('I defined **expected value** as the upfront commitment (starting ARR 35%, plan features 25%, agents 20%, Copilot seats 20%), **experienced value** as what the customer actually gets (features used 25%, active users 25%, ticket CSAT 20%, days to go-live 15% and SLA breach rate 15%, both lower-is-better) and **relationship value** as loyalty and spend (NPS 30%, current ARR 30%, survey CSAT 20%, effort 20%). Churned customers scored only 31.9 on experienced and 15.2 on relationship value, against 56.6 and 61.1 for customers who expanded. Expected value rises sharply with size (SMB 4, enterprise 59); I kept this on purpose, because bigger commitments set a higher bar that Freshworks must deliver against (Appendix 3.3).'),
   H2('5.3 Onboarding effectiveness (Step 4)'),
-  P('The onboarding effectiveness index averages four equally weighted parts: time to first value, 90-day feature adoption, 90-day support friction and early churn. The book averages **65.1** (SMB 63.0, mid-market 68.6, enterprise 62.3). Median time to go-live is 12, 24 and 37 days by segment, and four of 15 enterprises took more than 90 days (Appendix 3.4).'),
+  P('The onboarding effectiveness index averages four equally weighted parts: time to first value, 90-day feature adoption, 90-day support friction and early churn. The book averages **65.1** (SMB 63.0, mid-market 68.6, enterprise 62.3). Median time to go-live is 12, 24 and 37 days by segment, and four of 15 enterprises took more than 90 days. Early churn (within 180 days) hit 4 of 100 customers, all SMB or mid-market (Appendix 3.4).'),
   judge('My judgement – equal onboarding weights:', 'Each metric captures a different piece of onboarding—how fast they go live, whether they actually use features, how much friction they hit, and early drop-off—so none of them should hide a problem in another. Equal weights keep it balanced, and the gap between churned (39) and expanded (75) accounts shows it already separates good onboarding from bad.'),
   H2('5.4 Customer health score (Step 5)'),
   P('Four components are scored 0–100: **value realisation** (SLA attainment after day 90 and go-live speed), **adoption** (seat activation and feature breadth), **support health** (inverted ticket volume, escalations, breaches and reopens) and **relationship** (NPS, CSAT and renewal outcome). Of three weighting options (balanced, outcome-led, early-warning), all separate the eight churned customers almost equally in a leakage-free back-test (AUC 0.82–0.85), so I chose the balanced option with green ≥ 70 and red < 50: **49 green ($8.89M ARR), 34 yellow ($2.62M) and 9 red ($0.52M)**. Six of the nine red accounts are SMB, but the largest yellow account, FW-C100, alone carries $746k.'),
@@ -147,6 +147,7 @@ const partA = [
 
   H1('7. Ethics, AI use and limitations'),
   P('All customer records are synthetic, so no personal data was processed; company names are fictitious. AI was used for simulation, coding, calculation, the goal-map draft and report drafting, and every use is disclosed in the prompt logbook; Steps 3 and 6 and all weighting, cut-off and segment decisions are my own. **Limitations:** the stratified sample over-weights enterprise relative to Freshworks\' SMB-heavy base; the health score is rule-based and back-tested on only eight churners; the signup-based 90-day window penalises long enterprise rollouts; and the HubSpot trial ends after 14 days, so the workflow is preserved as screenshots and a run log in the repository.'),
+  P('**Expected impact.** Yellow and red accounts together hold $3.14M, or 26% of the $12.03M book ARR. The four accounts in my plans alone hold $1.17M (9.7%), so saving them protects more revenue than all nine red accounts combined ($0.52M). That is why enterprise yellow gets named-CSM time first, while the digital pod handles small red accounts at low cost.'),
 ];
 
 // ---------------- PART B ----------------
@@ -191,7 +192,7 @@ const refs = [
   'Freshworks Inc. (2026b). ~Quarterly report (Form 10-Q) for the period ended September 30, 2026~. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/0001544522/000154452226000172/frsh-20260930.htm',
   'Kleinaltenkamp, M., Prohl-Schwenke, K., & Elgeti, M. (Eds.). (2023). ~Customer success management~. Springer.',
   'Madhwacharyula, A., & Ramdas, S. (2023). ~Scaling customer success: Building a customer success center of excellence~. Apress. https://doi.org/10.1007/978-1-4842-9192-4',
-  'Reichheld, F. F., Darnell, D., & Burns, M. (2021). Net Promoter 3.0. ~Harvard Business Review, 99~(6), 80–89.',
+  'Reichheld, F. F., Darnell, D., & Burns, M. (2021, November–December). Net Promoter 3.0. ~Harvard Business Review, 99~(6). https://hbr.org/2021/11/net-promoter-3-0',
   'Saxena, S., & Prashar, S. (2023). How satisfactory are empathetic care and robotic assistance in telemedicine services? ~The Service Industries Journal, 43~(11–12), 827–853. https://doi.org/10.1080/02642069.2023.2199990',
   'Zoltners, A. A., Sinha, P., & Lorimer, S. E. (2019, November 4). What is a customer success manager? ~Harvard Business Review~. https://hbr.org/2019/11/what-is-a-customer-success-manager',
 ];
