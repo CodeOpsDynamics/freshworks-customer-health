@@ -26,14 +26,15 @@ const P = (t, o = {}) => new Paragraph({ children: runs(t), alignment: Alignment
 const H1 = t => new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: t, font: F })] });
 const H2 = t => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: t, font: F })] });
 const B = (t, lvl = 0) => new Paragraph({ children: runs(t), numbering: { reference: 'bul', level: lvl }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 40, line: 360 } });
-function judge(title, text) {
-  return new Paragraph({
-    children: [new TextRun({ text: title + ' ', bold: true, font: F, size: 22, color: '1F3864' }), ...runs('“' + text + '”', { size: 22, italics: true })],
-    shading: { type: ShadingType.CLEAR, fill: 'EAF1FB' },
-    border: { left: { style: BorderStyle.SINGLE, size: 18, color: '257DE0', space: 6 } },
-    alignment: AlignmentType.JUSTIFIED, spacing: { before: 60, after: 120, line: 276 }, indent: { left: 120, right: 120 },
-  });
+function judge(title, text, plain) {
+  const g = '2E8B57';
+  return new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [W], rows: [new TableRow({ cantSplit: true, children: [new TableCell({
+    width: { size: W, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: 'E3F4EA' },
+    borders: { top: { style: BorderStyle.SINGLE, size: 6, color: g }, bottom: { style: BorderStyle.SINGLE, size: 6, color: g }, right: { style: BorderStyle.SINGLE, size: 6, color: g }, left: { style: BorderStyle.SINGLE, size: 24, color: g } },
+    margins: { top: 100, bottom: 100, left: 160, right: 160 },
+    children: [new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { line: 300 }, children: [new TextRun({ text: title + ' ', bold: true, font: F, size: 22 }), ...runs(plain ? text : '“' + text + '”', { size: 22, italics: !plain })] })] })] })] });
 }
+const insight = (t, x) => [gap(40), judge('Key insight:', t, true), gap(60)];
 function img(file, wIn, cap) {
   const buf = fs.readFileSync(file);
   const { w, h } = require('./sizes.json')[file];
@@ -41,7 +42,7 @@ function img(file, wIn, cap) {
   const ext = file.endsWith('.jpg') ? 'jpg' : 'png';
   return [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 60, after: 20 }, keepNext: true,
     children: [new ImageRun({ type: ext, data: buf, transformation: { width: wpx, height: hpx }, altText: { title: cap, description: cap, name: cap } })] }),
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: runs(cap, { size: 20, italics: true }) })];
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: runs(cap, { size: 19, italics: true, color: '444444' }) })];
 }
 const bd = { style: BorderStyle.SINGLE, size: 4, color: 'A6A6A6' };
 const borders = { top: bd, bottom: bd, left: bd, right: bd };
@@ -49,7 +50,7 @@ function table(cols, rows, opt = {}) {
   const sz = opt.size || 19;
   const mk = (txt, w, head, fill) => new TableCell({
     borders, width: { size: w, type: WidthType.DXA }, margins: { top: 40, bottom: 40, left: 70, right: 70 },
-    shading: head ? { type: ShadingType.CLEAR, fill: '1F3864' } : (fill ? { type: ShadingType.CLEAR, fill } : undefined),
+    shading: head ? { type: ShadingType.CLEAR, fill: '0B2B5C' } : (fill ? { type: ShadingType.CLEAR, fill } : undefined),
     children: String(txt).split('\n').map(line => new Paragraph({ keepNext: !!opt.keep, spacing: { after: 0, line: 240 }, children: runs(line, { size: sz, color: head ? 'FFFFFF' : undefined, bold: head || undefined }) })),
   });
   const widths = cols.map(c => c[1]);
@@ -64,19 +65,22 @@ const gap = (a = 80) => new Paragraph({ spacing: { after: a }, children: [] });
 const link = (text, url) => new ExternalHyperlink({ link: url, children: [new TextRun({ text, style: 'Hyperlink', font: F })] });
 
 // ---------------- COVER ----------------
+const C = (t, o = {}, sp = 80) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: sp }, children: [new TextRun({ text: t, font: F, ...o })] });
 const cover = [
-  gap(1400),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: 'INDIAN INSTITUTE OF MANAGEMENT RANCHI', bold: true, font: F, size: 26 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [new TextRun({ text: 'Executive MBA (2025–27) · Term VI', font: F, size: 24 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [new TextRun({ text: 'Leading Customer Success with Artificial Intelligence', font: F, size: 28, color: '1F3864' })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 }, children: [new TextRun({ text: 'Working with AI (WAI) Assignment', bold: true, font: F, size: 40, color: '1F3864' })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 800 }, children: [new TextRun({ text: 'Protecting and Growing Net Revenue Retention at Freshworks Inc.: a Health-Score-Led Customer Success Strategy', font: F, size: 28, italics: true })] }),
-  ...[['Submitted by', 'Himanshu Rai'], ['Roll number', 'XW013-25'], ['Submitted to', 'Prof. Shilpi Saxena'], ['Submission date', '12 January 2027']].map(([a, b]) =>
-    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: a + ': ', bold: true, font: F, size: 24 }), new TextRun({ text: b, font: F, size: 24 })] })),
-  gap(500),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [new TextRun({ text: 'Live interactive dashboard: ', bold: true, font: F, size: 22 }), link(DASH, DASH)] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [new TextRun({ text: 'Code, data and evidence: ', bold: true, font: F, size: 22 }), link(REPO, REPO)] }),
-  new Paragraph({ children: [new PageBreak()] }),
+  gap(200),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 500 }, children: [new ImageRun({ type: 'png', data: fs.readFileSync('fig/iim_logo.png'), transformation: { width: 150, height: 101 }, altText: { title: 'IIM Ranchi', description: 'IIM Ranchi logo', name: 'logo' } })] }),
+  C('INDIAN INSTITUTE OF MANAGEMENT RANCHI', { bold: true, size: 24 }, 60),
+  C('EXECUTIVE MASTER OF BUSINESS ADMINISTRATION (EMBA)', { bold: true, size: 24 }, 700),
+  C('“Individual Assignment Project for EMBA (Batch 2025-27 Winter)”', { size: 22 }, 60),
+  C('Submitted for the course', { size: 22 }, 500),
+  C('“Leading Customer Success with Artificial Intelligence (LCSAI)”', { bold: true, size: 28 }, 80),
+  C('Leading Customer Success with AI — Working with AI (WAI) Individual Assignment', { italics: true, size: 21, color: 'C0504D' }, 160),
+  C('Protecting and Growing Net Revenue Retention at Freshworks Inc.: A Health-Score-Led Customer Success Strategy', { bold: true, size: 30, color: '1F3C88' }, 2200),
+  ...[['Submitted by: ', 'Himanshu Rai'], ['Roll No: ', 'XW013-25'], ['Faculty Guide: ', 'Prof. Shilpi Saxena'], ['Date of Submission: ', '12th Jan 2027']].map(([a, b]) =>
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: a, bold: true, font: F, size: 22 }), new TextRun({ text: b, font: F, size: 22, bold: a.startsWith('Submitted') || a.startsWith('Roll') || a.startsWith('Faculty') })] })),
+  gap(300),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [new TextRun({ text: 'Live dashboard: ', bold: true, font: F, size: 19 }), link(DASH, DASH)] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Repository: ', bold: true, font: F, size: 19 }), link(REPO, REPO)] }),
 ];
 
 // ---------------- TOC (manual, page numbers from pass 1) ----------------
@@ -105,11 +109,10 @@ const toc = [
 
 // ---------------- PART A ----------------
 const partA = [
-  new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: 'PART A – RESEARCH REPORT', bold: true, font: F, size: 24, color: '1F3864' })] }),
   H1('1. Executive summary'),
   P('Freshworks grew Q3 2026 revenue 14% to $245.4 million, yet its net dollar retention held at **104%**, below 105% a year earlier (Freshworks Inc., 2026a). As the company moves upmarket, each renewal carries more ARR, so retention is now the lever that matters most. I built a 100-customer synthetic Freshworks book calibrated to that 104% NRR (GRR 87.4%, NPS 25) and followed the course\'s six-step customer success flow.'),
   P('Three findings drive the strategy. **First**, only mid-market customers expand (NRR 126%); SMB (98%) and enterprise (97%) shrink, and 15 enterprise accounts hold two-thirds of sample ARR. **Second**, onboarding predicts the renewal outcome: churned customers scored 39 on my onboarding effectiveness index against 75 for customers who expanded. **Third**, a balanced four-part health score flags **9 red and 34 yellow** of 92 active accounts and separates past churners with an AUC of 0.84. I wrote recovery plans for four at-risk accounts and one green advocate, automated the red and yellow response in HubSpot (43 accounts enrolled, 43 CSM tasks created) and published an interactive dashboard on which the weights and cut-offs can be changed live.'),
-  judge('My judgement – health score design:', 'Since all three weighting options give almost the same AUC (0.82 to 0.85), tweaking the weights doesn\'t really improve churn prediction, so 25% each keeps the score simple and easy to explain to CSMs. The 70/50 cutoffs also give a realistic workload—9 red accounts to jump on right away and 34 yellow ones to watch, instead of flagging half the book as an emergency.'),
+  gap(30), judge('My judgement – health score design:', 'Since all three weighting options give almost the same AUC (0.82 to 0.85), tweaking the weights doesn\'t really improve churn prediction, so 25% each keeps the score simple and easy to explain to CSMs. The 70/50 cutoffs also give a realistic workload—9 red accounts to jump on right away and 34 yellow ones to watch, instead of flagging half the book as an emergency.'), gap(60),
 
   H1('2. Company context and problem'),
   P('Freshworks sells AI-powered service software: Freshdesk and Freshdesk Omni for customer service, Freshservice for IT and employee service, and Freddy AI (AI Agent and Copilot) across both. Its stated strategy is upmarket: customers above $100,000 ARR rose 25% to 1,821, while customers above $5,000 ARR rose only 5% to 25,498, and these larger customers generate 93% of ARR (Freshworks Inc., 2026a, 2026b). Growth is therefore shifting from new logos to expansion inside the installed base, which is exactly what NRR measures.'),
@@ -131,10 +134,11 @@ const partA = [
   P('I defined **expected value** as the upfront commitment (starting ARR 35%, plan features 25%, agents 20%, Copilot seats 20%), **experienced value** as what the customer actually gets (features used 25%, active users 25%, ticket CSAT 20%, days to go-live 15% and SLA breach rate 15%, both lower-is-better) and **relationship value** as loyalty and spend (NPS 30%, current ARR 30%, survey CSAT 20%, effort 20%). Churned customers scored only 31.9 on experienced and 15.2 on relationship value, against 56.6 and 61.1 for customers who expanded. Expected value rises sharply with size (SMB 4, enterprise 59); I kept this on purpose, because bigger commitments set a higher bar that Freshworks must deliver against (Appendix 3.3).'),
   H2('5.3 Onboarding effectiveness (Step 4)'),
   P('The onboarding effectiveness index averages four equally weighted parts: time to first value, 90-day feature adoption, 90-day support friction and early churn. The book averages **65.1** (SMB 63.0, mid-market 68.6, enterprise 62.3). Median time to go-live is 12, 24 and 37 days by segment, and four of 15 enterprises took more than 90 days. Early churn (within 180 days) hit 4 of 100 customers, all SMB or mid-market (Appendix 3.4).'),
-  judge('My judgement – equal onboarding weights:', 'Each metric captures a different piece of onboarding—how fast they go live, whether they actually use features, how much friction they hit, and early drop-off—so none of them should hide a problem in another. Equal weights keep it balanced, and the gap between churned (39) and expanded (75) accounts shows it already separates good onboarding from bad.'),
+  gap(30), judge('My judgement – equal onboarding weights:', 'Each metric captures a different piece of onboarding—how fast they go live, whether they actually use features, how much friction they hit, and early drop-off—so none of them should hide a problem in another. Equal weights keep it balanced, and the gap between churned (39) and expanded (75) accounts shows it already separates good onboarding from bad.'), gap(60),
   H2('5.4 Customer health score (Step 5)'),
   P('Four components are scored 0–100: **value realisation** (SLA attainment after day 90 and go-live speed), **adoption** (seat activation and feature breadth), **support health** (inverted ticket volume, escalations, breaches and reopens) and **relationship** (NPS, CSAT and renewal outcome). Of three weighting options (balanced, outcome-led, early-warning), all separate the eight churned customers almost equally in a leakage-free back-test (AUC 0.82–0.85), so I chose the balanced option with green ≥ 70 and red < 50: **49 green ($8.89M ARR), 34 yellow ($2.62M) and 9 red ($0.52M)**. Six of the nine red accounts are SMB, but the largest yellow account, FW-C100, alone carries $746k.'),
-  judge('My judgement – segment priority:', 'Mid-market should be the main growth focus because it has the strongest NRR at 126%… At the same time, Enterprise can\'t be ignored on retention since just 15 accounts hold two-thirds of the sample ARR at 97% NRR—saving even one or two renewals protects a lot of revenue, though we shouldn\'t over-generalise since this sample isn\'t proportional.'),
+  ...insight('the weakest onboarding, the biggest revenue and the highest churn risk do not sit in the same accounts: SMB holds most red accounts, but enterprise yellow holds the revenue, so one playbook cannot fit all.'),
+  gap(30), judge('My judgement – segment priority:', 'Mid-market should be the main growth focus because it has the strongest NRR at 126%… At the same time, Enterprise can\'t be ignored on retention since just 15 accounts hold two-thirds of the sample ARR at 97% NRR—saving even one or two renewals protects a lot of revenue, though we shouldn\'t over-generalise since this sample isn\'t proportional.'), gap(60),
 
   H1('6. Strategy for at-risk customers (Step 6, no AI)'),
   P('I selected one yellow and three red accounts covering all three segments. The diagnosis, playbook and interventions below are my own; the full table is in Appendix 3.6.'),
@@ -153,8 +157,8 @@ const partA = [
 // ---------------- PART B ----------------
 const I = JSON.parse(fs.readFileSync('improvement.json'));
 const partB = [
-  new Paragraph({ pageBreakBefore: true, spacing: { after: 120 }, children: [new TextRun({ text: 'PART B – WORKFLOW AND DASHBOARD', bold: true, font: F, size: 24, color: '1F3864' })] }),
-  H1('8. Recovery plan across green, yellow and red'),
+  new Paragraph({ pageBreakBefore: true, alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: 'Workflow and Dashboard (Pages 6–8)', bold: true, font: F, size: 32, color: '0B2B5C' })] }),
+  H2('A. Recovery Plan across Green, Yellow and Red'),
   P('The plan below covers all three zones. Phase 1 (first 45–60 days) fixes the operational basics; Phase 2 (days 60–90) adds feature-adoption workshops and a QBR with updated ROI numbers, followed by a CSAT and NPS re-survey. Current NPS and CSAT come from the survey table.'),
   table([['Customer · zone', 1700], ['Playbook', 1100], ['NPS · CSAT now', 1150], ['Recovery or growth metric and target (my targets)', 3076], ['Owner · timeframe', 2000]], [
     ['**FW-C096** Granite Cloud\nEnterprise · **Green 93**', 'Advocacy and expansion', 'NPS 10 · CSAT 96', 'Published case study and reference/referral programme; cross-sell to other departments or products at the next QBR. Track reference-influenced pipeline/ARR, reference calls or referrals, NPS ≥ 9 sustained, multi-product expansion ARR.', 'Olivia T. · next QBR'],
@@ -164,23 +168,26 @@ const partB = [
     ['**FW-C017** Lumen Consulting\nSMB · **Red 39**', 'Adoption (digital)', 'NPS 7 · CSAT 50', 'SLA breach 60% → < 25%; seats 31% → ≥ 55%; ≥ 20% AI Agent deflection.', 'Digital CS pod · 45 days'],
   ], { size: 18, fills: ['E8F6EA', 'FFF6DC', 'FDE8E8', 'FDE8E8', 'FDE8E8'] }),
 
-  H1('9. Health-score improvement model'),
+  H2('B. Automated Recovery Workflow (HubSpot)'),
+  P('I loaded the 92 active customers into HubSpot with four custom properties (health score, health zone, onboarding index, segment) and built the workflow **"Freshworks CS: Health-zone recovery workflow"**. A company enrols when its zone is yellow or red. **Red:** a high-priority "recovery call within 48 hours" task for the CSM, an internal alert email to the CS lead, a seven-day wait, then a re-check; if health is still below 50, an escalation task for the CS manager and an executive-sponsor call. **Yellow:** a medium-priority adoption check-in due in five business days. On publishing, HubSpot enrolled **43 companies (34 yellow, 9 red)**, exactly matching the model: 43 runs, 34 complete, 9 waiting in the seven-day delay, 0 errors and 43 tasks created.'),
+  ...img('fig/hs_combo.png', 5.3, 'Figure 3. Live HubSpot workflow (left) and its run history after publishing (right).'),
+
+  H2('C. Health-Score Improvement Model'),
   P('To test whether my plans are enough, each customer was re-scored with my targets applied and every other input held at today\'s value (script 08_improvement_model.py).'),
-  ...img('fig/improve.png', 5.9, 'Figure 3. Projected health if the recovery targets are met.'),
+  ...img('fig/improve.png', 5.0, 'Figure 4. Projected health if the recovery targets are met.'),
   table([['Customer', 1900], ['Value realisation', 1400], ['Adoption', 1250], ['Support health', 1400], ['Relationship', 1350], ['Health score', 1726]],
     I.map(r => [`${r.id} ${r.name.split(' ')[0]}`, ...r.now.map((v, k) => `${v.toFixed(1)} → ${r.after[k].toFixed(1)}`)]).map(r => { r[5] = '**' + r[5] + '**'; return r; }), { size: 18, keep: true }),
   P('The targets lift health by 7–16 points and take three of four accounts out of red, but none reaches green, because feature breadth, CSAT and NPS barely move in Phase 1; FW-C051 stays red at 47. I kept my targets and sequenced the rest into Phase 2.'),
-  judge('My judgement – why operations first:', 'Fixing SLA breaches and getting seats active has to come first because customers won\'t adopt extra features or raise their NPS/CSAT while daily support is broken and half the team isn\'t even logging in.'),
+  gap(30), judge('My judgement – why operations first:', 'Fixing SLA breaches and getting seats active has to come first because customers won\'t adopt extra features or raise their NPS/CSAT while daily support is broken and half the team isn\'t even logging in.'), gap(60),
 
-  H1('10. Automated recovery workflow in HubSpot'),
-  P('I loaded the 92 active customers into HubSpot with four custom properties (health score, health zone, onboarding index, segment) and built the workflow **"Freshworks CS: Health-zone recovery workflow"**. A company enrols when its zone is yellow or red. **Red:** a high-priority "recovery call within 48 hours" task for the CSM, an internal alert email to the CS lead, a seven-day wait, then a re-check; if health is still below 50, an escalation task for the CS manager and an executive-sponsor call. **Yellow:** a medium-priority adoption check-in due in five business days. On publishing, HubSpot enrolled **43 companies (34 yellow, 9 red)**, exactly matching the model: 43 runs, 34 complete, 9 waiting in the seven-day delay, 0 errors and 43 tasks created.'),
-  ...img('fig/hs_combo.png', 6.0, 'Figure 4. Live HubSpot workflow (left) and its run history after publishing (right).'),
-
-  H1('11. Interactive dashboard'),
+  H2('D. CSAT and NPS'),
+  ...img('fig/csatnps.png', 4.6, 'Figure 5. NPS and average CSAT of active customers by health zone.'),
+  P('The zones line up with what customers say: NPS is +65 in green, 0 in yellow and −88 in red, and CSAT falls from 81 to 48. Current NPS and CSAT for each plan account are in the recovery table, and each plan ends with a CSAT/NPS re-survey in Phase 2.'),
+  H2('E. Interactive Dashboard Snapshot'),
   P('The dashboard is live at ', { children: [...runs('The dashboard is published at '), link(DASH, DASH), ...runs('. It opens on my default (balanced weights, 70/50), and its sliders and presets let the reader change any weight or cut-off and watch zone counts, ARR at risk, back-test AUC and all seven views update live: zones by segment, health versus ARR, NRR by segment, onboarding index by outcome, ticket categories, customer value and a customer list with a component radar. Appendix 3.5 gives six visual insights from it.')] }),
-  ...img('fig/dash_top.png', 5.6, 'Figure 5. Dashboard header, health-score model and live zone results.'),
-  P('The health-versus-ARR view shows where CSM time pays back most: most red accounts are small, but FW-C100 and FW-C091 combine warning-zone health with $1.07M of ARR, so they get named-CSM recovery, while small red accounts like FW-C017 go to the digital pod.'),
-  ...img('fig/scatter.png', 5.3, 'Figure 6. Health score against current ARR; the five plan accounts are labelled.'),
+  ...img('fig/dash_top.png', 4.6, 'Figure 6. Dashboard header, health-score model and live zone results.'),
+  H2('F. Risk Map: Health vs Revenue'),
+  P('The health-versus-ARR view shows where CSM time pays back most: most red accounts are small, but FW-C100 and FW-C091 combine warning-zone health with $1.07M of ARR, so they get named-CSM recovery, while small red accounts like FW-C017 go to the digital pod (chart: Appendix 3.5, insight 6).'),
 ];
 // fix P with children override
 
@@ -224,21 +231,23 @@ const appx = [
 ];
 
 // ---------------- DOC ----------------
-const footer = new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], font: F, size: 20 })] })] });
-const pageProps = (fmt, start) => ({ page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 }, pageNumbers: { start, formatType: fmt } } });
+const footer = new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Himanshu Rai  |  XW013-25  |  Page ', font: F, size: 18, color: '444444' }), new TextRun({ children: [PageNumber.CURRENT], font: F, size: 18, color: '444444' })] })] });
+const header = new D.Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: 'LCSAI | Customer Success Research Report', italics: true, font: F, size: 18, color: '1F4E9C' })] })] });
+const pb = { style: BorderStyle.DOUBLE, size: 6, color: '2E8B57', space: 24 };
+const pageProps = (fmt, start) => ({ page: { size: { width: 11906, height: 16838 }, margin: { top: 1300, bottom: 1200, left: 1440, right: 1440, header: 560, footer: 520 }, pageNumbers: { start, formatType: fmt }, borders: { pageBorderTop: pb, pageBorderBottom: pb, pageBorderLeft: pb, pageBorderRight: pb } } });
 const doc = new Document({
   creator: 'Himanshu Rai', title: 'LCSAI WAI – Freshworks customer success strategy',
   styles: {
     default: { document: { run: { font: F, size: 24 } } },
     paragraphStyles: [
-      { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: F, size: 28, bold: true, color: '1F3864' }, paragraph: { spacing: { before: 200, after: 80 }, keepNext: true, outlineLevel: 0 } },
-      { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: F, size: 24, bold: true, color: '1F3864' }, paragraph: { spacing: { before: 120, after: 40 }, keepNext: true, outlineLevel: 1 } },
+      { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: F, size: 28, bold: true, color: '0B2B5C' }, paragraph: { spacing: { before: 200, after: 80 }, keepNext: true, outlineLevel: 0 } },
+      { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: F, size: 25, bold: true, color: '8B4513' }, paragraph: { spacing: { before: 120, after: 40 }, keepNext: true, outlineLevel: 1 } },
     ],
   },
   numbering: { config: [{ reference: 'bul', levels: [{ level: 0, format: D.LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 540, hanging: 270 } } } }] }] },
   sections: [
-    { properties: { ...pageProps(NumberFormat.LOWER_ROMAN, 1), titlePage: true }, footers: { default: footer, first: new Footer({ children: [] }) }, children: [...cover, ...toc] },
-    { properties: pageProps(NumberFormat.DECIMAL, 1), footers: { default: footer }, children: [...partA, ...partB, ...refSec, ...logSec, ...appx] },
+    { properties: pageProps(NumberFormat.LOWER_ROMAN, 1), children: [...cover] },
+    { properties: pageProps(NumberFormat.DECIMAL, 1), headers: { default: header }, footers: { default: footer }, children: [...partA, ...partB, ...refSec, ...logSec, ...appx] },
   ],
 });
 Packer.toBuffer(doc).then(b => { fs.writeFileSync('01_Research_Report_Himanshu_Rai.docx', b); console.log('written'); });

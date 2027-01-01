@@ -5,8 +5,8 @@ const F = 'Times New Roman';
 const S = JSON.parse(fs.readFileSync('sizes.json'));
 const DASH = 'https://codeopsdynamics.github.io/freshworks-customer-health/';
 const styles = { default: { document: { run: { font: F, size: 24 } } }, paragraphStyles: [
-  { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: F, size: 28, bold: true, color: '1F3864' }, paragraph: { spacing: { before: 160, after: 80 }, keepNext: true, outlineLevel: 0 } },
-  { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: F, size: 24, bold: true, color: '1F3864' }, paragraph: { spacing: { before: 160, after: 40 }, keepNext: true, outlineLevel: 1 } }] };
+  { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: F, size: 28, bold: true, color: '0B2B5C' }, paragraph: { spacing: { before: 160, after: 80 }, keepNext: true, outlineLevel: 0 } },
+  { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: F, size: 25, bold: true, color: '8B4513' }, paragraph: { spacing: { before: 160, after: 40 }, keepNext: true, outlineLevel: 1 } }] };
 const P = (t, o = {}) => new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { after: 100, line: 360 }, children: [new TextRun({ text: t, font: F, ...o })] });
 
 // ---- 3.5 dashboard insights
@@ -34,7 +34,7 @@ const s6 = JSON.parse(fs.readFileSync('step6.json'));
 const bd = { style: BorderStyle.SINGLE, size: 4, color: 'A6A6A6' }, borders = { top: bd, bottom: bd, left: bd, right: bd };
 const cw = [1800, 2300, 2700, 3300, 2400, 2178];
 const cell = (t, w, head) => new TableCell({ borders, width: { size: w, type: WidthType.DXA }, margins: { top: 50, bottom: 50, left: 80, right: 80 },
-  shading: head ? { type: ShadingType.CLEAR, fill: '1F3864' } : undefined,
+  shading: head ? { type: ShadingType.CLEAR, fill: '0B2B5C' } : undefined,
   children: String(t || '').split('\n').map(l => new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: l, font: F, size: 18, bold: head, color: head ? 'FFFFFF' : undefined })] })) });
 const keys = ['cust', 'facts', 'diag', 'inter', 'play', 'metric'];
 const t6 = new Table({ width: { size: cw.reduce((a, b) => a + b), type: WidthType.DXA }, columnWidths: cw,
@@ -45,9 +45,13 @@ const s6Children = [
   t6,
 ];
 
-const portrait = { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } } };
-const land = { page: { size: { width: 11906, height: 16838, orientation: PageOrientation.LANDSCAPE }, margin: { top: 1080, bottom: 1080, left: 1080, right: 1080 } } };
+const pb = { style: BorderStyle.DOUBLE, size: 6, color: '2E8B57', space: 24 };
+const borders2 = { pageBorderTop: pb, pageBorderBottom: pb, pageBorderLeft: pb, pageBorderRight: pb };
+const hdr = new D.Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: 'LCSAI | Customer Success Research Report – Appendices', italics: true, font: F, size: 18, color: '1F4E9C' })] })] });
+const ftr = new D.Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Himanshu Rai  |  XW013-25  |  Page ', font: F, size: 18, color: '444444' }), new TextRun({ children: [D.PageNumber.CURRENT], font: F, size: 18, color: '444444' })] })] });
+const portrait = { page: { size: { width: 11906, height: 16838 }, margin: { top: 1300, bottom: 1200, left: 1440, right: 1440, header: 560, footer: 520 }, borders: borders2 } };
+const land = { page: { size: { width: 11906, height: 16838, orientation: PageOrientation.LANDSCAPE }, margin: { top: 1080, bottom: 1080, left: 1080, right: 1080, header: 500, footer: 480 }, borders: borders2 } };
 Promise.all([
-  Packer.toBuffer(new Document({ styles, sections: [{ properties: portrait, children: visChildren }] })).then(b => fs.writeFileSync('3.5_Dashboard_Visual_Insights.docx', b)),
-  Packer.toBuffer(new Document({ styles, sections: [{ properties: land, children: s6Children }] })).then(b => fs.writeFileSync('3.6_Step6_Strategy_Table.docx', b)),
+  Packer.toBuffer(new Document({ styles, sections: [{ properties: portrait, headers: { default: hdr }, footers: { default: ftr }, children: visChildren }] })).then(b => fs.writeFileSync('3.5_Dashboard_Visual_Insights.docx', b)),
+  Packer.toBuffer(new Document({ styles, sections: [{ properties: land, headers: { default: hdr }, footers: { default: ftr }, children: s6Children }] })).then(b => fs.writeFileSync('3.6_Step6_Strategy_Table.docx', b)),
 ]).then(() => console.log('ok'));
