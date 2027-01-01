@@ -212,8 +212,19 @@ const refSec = [
 const L = JSON.parse(fs.readFileSync('logbook.json'));
 const logSec = [
   new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: [new TextRun({ text: 'Prompt logbook', font: F })] }),
-  P('AI tool: Claude (Anthropic), in the claude.ai project "LCSAI – Customer Success with AI". Each entry records the prompt (verbatim where one was sent), what the AI produced and my checks and decisions. Steps 3 and 6 were done without AI. The full logbook with every verbatim prompt and decision is in the repository (docs/WAI_Prompt_Logbook.md).'),
-  table([['#', 500], ['Date · step', 1350], ['Prompt or instruction', 2700], ['AI output', 2050], ['My check and decision', 2426]], L, { size: 17 }),
+  P('**Tool:** Claude (Anthropic). **Principle:** AI for simulation, computation and drafting; every decision, the customer value logic (Step 3) and the strategy (Step 6) are my own. Each entry records the prompt, the output, how I verified it and what I decided. The complete logbook with full prompts is in the repository (docs/WAI_Prompt_Logbook.md).'),
+  cap('Table L1. AI-use compliance by step'),
+  table([['Step', 2000], ['AI role', 3300], ['My judgement', 3726]], [
+    ['1 Data', 'Simulated data, proposed cleaning rules', 'Verified inputs, approved each rule'],
+    ['2 Goals', 'Drafted goal map, cross-checked my review', 'Cut, reworded and added goals; set priority'],
+    ['3 Value', '**None** (arithmetic only)', 'Entire value logic and weights'],
+    ['4–5 Onboarding, health', 'Computed metrics and weighting options', 'Chose weights and cut-offs after back-test'],
+    ['6 Strategy', '**None** (arithmetic only)', 'All diagnoses, playbooks and targets'],
+    ['Workflow, dashboard, report', 'Built and drafted from my decisions', 'Verified outputs; approved final text'],
+  ], { size: 18 }),
+  gap(60),
+  cap('Table L2. Prompt log'),
+  table([['#', 380], ['Date · step', 1120], ['Prompt', 2050], ['AI output', 1600], ['Verification and evaluation', 2000], ['My decision', 1876]], L, { size: 16 }),
 ];
 
 // ---------------- APPENDIX INDEX ----------------
