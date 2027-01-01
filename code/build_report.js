@@ -224,7 +224,7 @@ const logSec = [
   ], { size: 18 }),
   gap(60),
   cap('Table L2. Prompt log'),
-  table([['#', 380], ['Date · step', 1120], ['Prompt', 2050], ['AI output', 1600], ['Verification and evaluation', 2000], ['My decision', 1876]], L, { size: 16 }),
+  table([['#', 380], ['Step', 1120], ['Prompt', 2050], ['AI output', 1600], ['Verification and evaluation', 2000], ['My decision', 1876]], L, { size: 16 }),
 ];
 
 // ---------------- APPENDIX INDEX ----------------
