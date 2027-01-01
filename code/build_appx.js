@@ -47,11 +47,16 @@ const s6Children = [
 
 const pb = { style: BorderStyle.DOUBLE, size: 6, color: '2E8B57', space: 24 };
 const borders2 = { pageBorderTop: pb, pageBorderBottom: pb, pageBorderLeft: pb, pageBorderRight: pb };
+function frame(land) { const E = 914400; return new ImageRun({ type: 'png', data: fs.readFileSync(land ? 'fig/frame_land.png' : 'fig/frame.png'),
+  transformation: land ? { width: 10.85 * 96, height: 7.77 * 96 } : { width: 6.94 * 96, height: 11.13 * 96 }, altText: { title: 'page border', description: 'page border', name: 'frame' },
+  floating: { horizontalPosition: { relative: D.HorizontalPositionRelativeFrom.PAGE, offset: Math.round((land ? 0.42 : 0.667) * E) }, verticalPosition: { relative: D.VerticalPositionRelativeFrom.PAGE, offset: Math.round((land ? 0.25 : 0.28) * E) },
+    behindDocument: true, allowOverlap: true, wrap: { type: D.TextWrappingType.NONE } } }); }
+const mkHdr = land => new D.Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [frame(land), new TextRun({ text: 'LCSAI | Customer Success Research Report – Appendices', italics: true, font: F, size: 18, color: '1F4E9C' })] })] });
 const hdr = new D.Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: 'LCSAI | Customer Success Research Report – Appendices', italics: true, font: F, size: 18, color: '1F4E9C' })] })] });
 const ftr = new D.Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Himanshu Rai  |  XW013-25  |  Page ', font: F, size: 18, color: '444444' }), new TextRun({ children: [D.PageNumber.CURRENT], font: F, size: 18, color: '444444' })] })] });
-const portrait = { page: { size: { width: 11906, height: 16838 }, margin: { top: 1300, bottom: 1200, left: 1440, right: 1440, header: 560, footer: 520 }, borders: borders2 } };
-const land = { page: { size: { width: 11906, height: 16838, orientation: PageOrientation.LANDSCAPE }, margin: { top: 1080, bottom: 1080, left: 1080, right: 1080, header: 500, footer: 480 }, borders: borders2 } };
+const portrait = { page: { size: { width: 11906, height: 16838 }, margin: { top: 1300, bottom: 1200, left: 1440, right: 1440, header: 560, footer: 520 } } };
+const land = { page: { size: { width: 11906, height: 16838, orientation: PageOrientation.LANDSCAPE }, margin: { top: 1080, bottom: 1080, left: 1080, right: 1080, header: 500, footer: 480 } } };
 Promise.all([
-  Packer.toBuffer(new Document({ styles, sections: [{ properties: portrait, headers: { default: hdr }, footers: { default: ftr }, children: visChildren }] })).then(b => fs.writeFileSync('3.5_Dashboard_Visual_Insights.docx', b)),
-  Packer.toBuffer(new Document({ styles, sections: [{ properties: land, headers: { default: hdr }, footers: { default: ftr }, children: s6Children }] })).then(b => fs.writeFileSync('3.6_Step6_Strategy_Table.docx', b)),
+  Packer.toBuffer(new Document({ styles, sections: [{ properties: portrait, headers: { default: mkHdr(false) }, footers: { default: ftr }, children: visChildren }] })).then(b => fs.writeFileSync('3.5_Dashboard_Visual_Insights.docx', b)),
+  Packer.toBuffer(new Document({ styles, sections: [{ properties: land, headers: { default: mkHdr(true) }, footers: { default: ftr }, children: s6Children }] })).then(b => fs.writeFileSync('3.6_Step6_Strategy_Table.docx', b)),
 ]).then(() => console.log('ok'));

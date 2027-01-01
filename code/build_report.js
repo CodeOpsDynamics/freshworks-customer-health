@@ -232,9 +232,14 @@ const appx = [
 
 // ---------------- DOC ----------------
 const footer = new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Himanshu Rai  |  XW013-25  |  Page ', font: F, size: 18, color: '444444' }), new TextRun({ children: [PageNumber.CURRENT], font: F, size: 18, color: '444444' })] })] });
-const header = new D.Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: 'LCSAI | Customer Success Research Report', italics: true, font: F, size: 18, color: '1F4E9C' })] })] });
+const header = new D.Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [frameRun(), new TextRun({ text: 'LCSAI | Customer Success Research Report', italics: true, font: F, size: 18, color: '1F4E9C' })] })] });
 const pb = { style: BorderStyle.DOUBLE, size: 6, color: '2E8B57', space: 24 };
-const pageProps = (fmt, start) => ({ page: { size: { width: 11906, height: 16838 }, margin: { top: 1300, bottom: 1200, left: 1440, right: 1440, header: 560, footer: 520 }, pageNumbers: { start, formatType: fmt }, borders: { pageBorderTop: pb, pageBorderBottom: pb, pageBorderLeft: pb, pageBorderRight: pb } } });
+function frameRun() { const EMU = 914400; return new ImageRun({ type: 'png', data: fs.readFileSync('fig/frame.png'), transformation: { width: 6.94 * 96, height: 11.13 * 96 },
+  altText: { title: 'page border', description: 'page border', name: 'frame' },
+  floating: { horizontalPosition: { relative: D.HorizontalPositionRelativeFrom.PAGE, offset: Math.round(0.667 * EMU) }, verticalPosition: { relative: D.VerticalPositionRelativeFrom.PAGE, offset: Math.round(0.28 * EMU) },
+    behindDocument: true, allowOverlap: true, wrap: { type: D.TextWrappingType.NONE } } }); }
+const coverHeader = new D.Header({ children: [new Paragraph({ children: [frameRun()] })] });
+const pageProps = (fmt, start) => ({ page: { size: { width: 11906, height: 16838 }, margin: { top: 1300, bottom: 1200, left: 1440, right: 1440, header: 560, footer: 520 }, pageNumbers: { start, formatType: fmt } } });
 const doc = new Document({
   creator: 'Himanshu Rai', title: 'LCSAI WAI – Freshworks customer success strategy',
   styles: {
@@ -246,7 +251,7 @@ const doc = new Document({
   },
   numbering: { config: [{ reference: 'bul', levels: [{ level: 0, format: D.LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 540, hanging: 270 } } } }] }] },
   sections: [
-    { properties: pageProps(NumberFormat.LOWER_ROMAN, 1), children: [...cover] },
+    { properties: pageProps(NumberFormat.LOWER_ROMAN, 1), headers: { default: coverHeader }, children: [...cover] },
     { properties: pageProps(NumberFormat.DECIMAL, 1), headers: { default: header }, footers: { default: footer }, children: [...partA, ...partB, ...refSec, ...logSec, ...appx] },
   ],
 });
