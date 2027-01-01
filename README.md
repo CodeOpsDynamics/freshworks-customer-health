@@ -21,7 +21,8 @@ Working with AI project for *Leading Customer Success with Artificial Intelligen
 | `index.html` | Interactive dashboard: change the health-score weights and cut-offs, and every view updates. Works offline |
 | `data/` | Master dataset (6 linked tables, live formulas, calibration to Freshworks' public metrics), raw export, Step 3–5 calculation workbooks |
 | `code/` | `01`–`07` rebuild every file from scratch: simulation, cleaning, master workbook, onboarding and health metrics, weighting options, onboarding index, customer value |
-| `appendices/` | Customer goal map (3.2), customer value table (3.3), onboarding effectiveness index (3.4) |
+| `report/` | Research report (.docx, .pdf), presentation deck and standalone dashboard |
+| `appendices/` | Appendices 3.2–3.6: goal map, customer value table, onboarding effectiveness index, dashboard insights, Step 6 strategy table |
 
 ## Run it
 ```bash
