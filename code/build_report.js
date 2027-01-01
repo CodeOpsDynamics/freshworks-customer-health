@@ -181,11 +181,11 @@ const partB = [
   gap(30), judge('My judgement – why operations first:', 'Fixing SLA breaches and getting seats active has to come first because customers won\'t adopt extra features or raise their NPS/CSAT while daily support is broken and half the team isn\'t even logging in.'), gap(60),
 
   H2('D. CSAT and NPS'),
-  ...img('fig/csatnps.png', 4.6, 'Figure 5. NPS and average CSAT of active customers by health zone.'),
+  ...img('fig/csatnps.png', 4.3, 'Figure 5. NPS and average CSAT of active customers by health zone.'),
   P('The zones line up with what customers say: NPS is +65 in green, 0 in yellow and −88 in red, and CSAT falls from 81 to 48. Current NPS and CSAT for each plan account are in the recovery table, and each plan ends with a CSAT/NPS re-survey in Phase 2.'),
   H2('E. Interactive Dashboard Snapshot'),
   P('The dashboard is live at ', { children: [...runs('The dashboard is published at '), link(DASH, DASH), ...runs('. It opens on my default (balanced weights, 70/50), and its sliders and presets let the reader change any weight or cut-off and watch zone counts, ARR at risk, back-test AUC and all seven views update live: zones by segment, health versus ARR, NRR by segment, onboarding index by outcome, ticket categories, customer value and a customer list with a component radar. Appendix 3.5 gives six visual insights from it.')] }),
-  ...img('fig/dash_top.png', 4.6, 'Figure 6. Dashboard header, health-score model and live zone results.'),
+  ...img('fig/dash_top.png', 4.2, 'Figure 6. Dashboard header, health-score model and live zone results.'),
   H2('F. Risk Map: Health vs Revenue'),
   P('The health-versus-ARR view shows where CSM time pays back most: most red accounts are small, but FW-C100 and FW-C091 combine warning-zone health with $1.07M of ARR, so they get named-CSM recovery, while small red accounts like FW-C017 go to the digital pod (chart: Appendix 3.5, insight 6).'),
 ];
