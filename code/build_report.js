@@ -232,7 +232,7 @@ const appx = [
 
 // ---------------- DOC ----------------
 const footer = new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Himanshu Rai  |  XW013-25  |  Page ', font: F, size: 18, color: '444444' }), new TextRun({ children: [PageNumber.CURRENT], font: F, size: 18, color: '444444' })] })] });
-const header = new D.Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [frameRun(), new TextRun({ text: 'LCSAI | Customer Success Research Report', italics: true, font: F, size: 18, color: '1F4E9C' })] })] });
+const header = new D.Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: 'LCSAI | Customer Success Research Report', italics: true, font: F, size: 18, color: '1F4E9C' })] })] });
 const pb = { style: BorderStyle.DOUBLE, size: 6, color: '2E8B57', space: 24 };
 function frameRun() { const EMU = 914400; return new ImageRun({ type: 'png', data: fs.readFileSync('fig/frame.png'), transformation: { width: 6.94 * 96, height: 11.13 * 96 },
   altText: { title: 'page border', description: 'page border', name: 'frame' },
