@@ -116,6 +116,7 @@ const partA = [
 
   H1('2. Company context and problem'),
   P('Freshworks sells AI-powered service software: Freshdesk and Freshdesk Omni for customer service, Freshservice for IT and employee service, and Freddy AI (AI Agent and Copilot) across both. Its stated strategy is upmarket: customers above $100,000 ARR rose 25% to 1,821, while customers above $5,000 ARR rose only 5% to 25,498, and these larger customers generate 93% of ARR (Freshworks Inc., 2026a, 2026b). Growth is therefore shifting from new logos to expansion inside the installed base, which is exactly what NRR measures.'),
+  P('**Key metrics used.** **NRR** = (starting ARR + expansion − contraction − churn) ÷ starting ARR; **GRR** is the same without expansion, so it shows pure retention; **time to first value (TTFV)** = days from signup to go-live; **health score** = equally weighted value realisation, adoption, support health and relationship (0–100).'),
   P('**Problem statement.** How can Freshworks\' customer success team detect at-risk accounts earlier, and act on them consistently, so that NRR rises above 104% while the customer mix moves towards larger, slower-to-onboard accounts? The analysis uses a synthetic dataset (permitted by the course) with a snapshot date of 30 November 2026.'),
 
   H1('3. Literature review'),
@@ -123,7 +124,7 @@ const partA = [
   P('On measurement, Bendle and Bagga (2016) warn that popular metrics such as NPS are often misunderstood when used alone, while Reichheld, Darnell and Burns (2021) link promoter behaviour to "earned growth". I therefore combine survey scores with behavioural data (seat activation, feature use, SLA breaches). On AI, Davenport and Mittal (2023) argue that value comes when AI is embedded in everyday workflows, and Saxena and Prashar (2023) show in telemedicine that satisfaction depends on both empathetic human care and robotic assistance. My design applies this balance: AI scores and routes accounts, and a human CSM owns every recovery conversation. **Gap addressed:** few published cases connect onboarding metrics, health zones and automated playbooks for one SaaS firm in a single, testable model.'),
 
   H1('4. Methodology'),
-  ...img('fig/method.png', 6.1, 'Figure 1. Method flow. Blue: AI-assisted steps; green: my human checks; red: steps done without AI.'),
+  ...img('fig/method.png', 6.1, 'Figure 1. Method flow. Blue: AI-assisted steps; green: my review and decision points; red: steps I completed without AI.'),
   P('**Data.** A Python simulator produced six linked tables for 100 customers (45 SMB, 40 mid-market, 15 enterprise): accounts, subscriptions (127), feature usage (1,149), support tickets (885), renewals and surveys (270). Prices and plans come from freshworks.com; a hidden customer-fit factor correlates adoption, friction, NPS and churn. A raw export with 47 defects was cleaned with 16 rules that I approved one by one (Prompt logbook, Entry 2). A formula-driven master workbook (3,509 formulas, 0 errors) reproduces NRR 104.0%, GRR 87.4% and NPS 25. **Tools:** Python, Excel, HubSpot Sales Hub Professional and GitHub Pages.'),
 
   H1('5. Analysis and findings'),
@@ -152,6 +153,8 @@ const partA = [
   H1('7. Ethics, AI use and limitations'),
   P('All customer records are synthetic, so no personal data was processed; company names are fictitious. AI was used for simulation, coding, calculation, the goal-map draft and report drafting, and every use is disclosed in the prompt logbook; Steps 3 and 6 and all weighting, cut-off and segment decisions are my own. **Limitations:** the stratified sample over-weights enterprise relative to Freshworks\' SMB-heavy base; the health score is rule-based and back-tested on only eight churners; the signup-based 90-day window penalises long enterprise rollouts; and the HubSpot trial ends after 14 days, so the workflow is preserved as screenshots and a run log in the repository.'),
   P('**Expected impact.** Yellow and red accounts together hold $3.14M, or 26% of the $12.03M book ARR. The four accounts in my plans alone hold $1.17M (9.7%), so saving them protects more revenue than all nine red accounts combined ($0.52M). That is why enterprise yellow gets named-CSM time first, while the digital pod handles small red accounts at low cost.'),
+  H1('8. Conclusion'),
+  P('Freshworks\' retention risk is concentrated, not evenly spread: it is set in the first 90 days of onboarding, and the revenue at risk sits in a few enterprise accounts. A balanced health score, zone-based automation in HubSpot and playbooks matched to each account\'s root cause let the CS team act earlier and more consistently. **Next steps:** re-validate the weights on real churn data, measure enterprise onboarding from go-live as well as signup, and track NRR monthly against the 104% baseline.'),
 ];
 
 // ---------------- PART B ----------------
@@ -169,7 +172,7 @@ const partB = [
   ], { size: 18, fills: ['E8F6EA', 'FFF6DC', 'FDE8E8', 'FDE8E8', 'FDE8E8'] }),
 
   H2('B. Automated Recovery Workflow (HubSpot)'),
-  P('I loaded the 92 active customers into HubSpot with four custom properties (health score, health zone, onboarding index, segment) and built the workflow **"Freshworks CS: Health-zone recovery workflow"**. A company enrols when its zone is yellow or red. **Red:** a high-priority "recovery call within 48 hours" task for the CSM, an internal alert email to the CS lead, a seven-day wait, then a re-check; if health is still below 50, an escalation task for the CS manager and an executive-sponsor call. **Yellow:** a medium-priority adoption check-in due in five business days. On publishing, HubSpot enrolled **43 companies (34 yellow, 9 red)**, exactly matching the model: 43 runs, 34 complete, 9 waiting in the seven-day delay, 0 errors and 43 tasks created.'),
+  P('The 92 active customers were loaded into HubSpot with four custom properties (health score, health zone, onboarding index, segment), and the workflow **"Freshworks CS: Health-zone recovery workflow"** was built on my zone model and cut-offs. A company enrols when its zone is yellow or red. **Red:** a high-priority "recovery call within 48 hours" task for the CSM, an internal alert email to the CS lead, a seven-day wait, then a re-check; if health is still below 50, an escalation task for the CS manager and an executive-sponsor call. **Yellow:** a medium-priority adoption check-in due in five business days. On publishing, HubSpot enrolled **43 companies (34 yellow, 9 red)**, exactly matching the model: 43 runs, 34 complete, 9 waiting in the seven-day delay, 0 errors and 43 tasks created.'),
   ...img('fig/hs_combo.png', 5.3, 'Figure 3. Live HubSpot workflow (left) and its run history after publishing (right).'),
 
   H2('C. Health-Score Improvement Model'),
