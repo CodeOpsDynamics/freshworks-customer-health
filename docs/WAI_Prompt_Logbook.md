@@ -83,9 +83,9 @@
 - **Checks:** Targets lift health 7–16 points; three accounts leave red; none reaches green, hence Phase 2.
 
 ### Entry 11 – Report and presentation
-- **My prompt or instruction:** *Summary of my brief:* "Draft the report and deck from my decisions, judgement statements and the logged outputs only. Prof. Saxena's WAI structure takes precedence over the institute policy; Part A on pages 1–5 and Part B on 6–8; APA 7th; every number traceable to the workbooks; course sample format; deck in two versions, with and without 2–3 minute speaker notes."
+- **My prompt or instruction:** *Summary of my brief:* "Draft the report and deck from my decisions, judgement statements and the logged outputs only. Prof. Saxena's WAI structure takes precedence over the institute policy; Part A on pages 1–5 and Part B on 6–8; APA 7th; every number traceable to the workbooks; course sample format; a presentation deck that tells the same story."
 - **My contribution and decision:** **Set the structure, format and page limits; wrote all judgement statements**; reviewed each draft for accuracy and **approved the final text**.
-- **AI assistance:** Drafted prose, figures, slides and speaker notes from my decisions.
+- **AI assistance:** Drafted prose, figures and slides from my decisions.
 - **Checks:** Figures checked against the workbooks; references checked against SEC filings and publishers; page limits checked.
 
 ## My judgement statements
