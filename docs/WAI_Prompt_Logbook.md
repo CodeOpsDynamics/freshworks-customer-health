@@ -1,88 +1,95 @@
 # Prompt Logbook – LCSAI WAI
 **Himanshu Rai (XW013-25) · Freshworks Inc. · Tool: Claude (Anthropic)**
 
-**Principle:** AI for simulation, computation and drafting; every decision, the customer value logic (Step 3) and the strategy (Step 6) are my own. Each entry records the prompt, the output, how I verified it and what I decided.
+**How I worked:** I wrote the prompts, set every requirement, made every decision, designed the customer value logic (Step 3) and the recovery strategy (Step 6), and wrote all judgement statements. AI was used as an assistant for simulation, computation, coding and drafting.
 
-## AI-use compliance by step
+## Contribution by step
 
-| Step | AI role | My judgement |
+| Step | My contribution | AI assistance |
 |---|---|---|
-| 1 Data | Simulated data, proposed cleaning rules | Verified inputs, approved each rule |
-| 2 Goals | Drafted goal map, cross-checked my review | Cut, reworded and added goals; set priority |
-| 3 Value | **None** (arithmetic only) | Entire value logic and weights |
-| 4–5 Onboarding, health | Computed metrics and weighting options | Chose weights and cut-offs after back-test |
-| 6 Strategy | **None** (arithmetic only) | All diagnoses, playbooks and targets |
-| Workflow, dashboard, report | Built and drafted from my decisions | Verified outputs; approved final text |
+| 1 Data | Data brief, NRR anchor, verification rule; approved all 16 cleaning rules | Simulation code; defect list |
+| 2 Goals | Independent review: cut, reworded and added goals; segment priority | First draft; consistency check |
+| 3 Value | **Entire value model** (fields, weights, method) | **None** (arithmetic only) |
+| 4–5 Onboarding, health | Weights, cut-offs, choice of option A after back-test | Metric calculation; options |
+| 6 Strategy | **All diagnoses, playbooks, targets, Phase 2, green plan** | **None** (arithmetic only) |
+| Workflow, dashboard, report | Requirements, HubSpot set-up, format, judgements, final approval | Code, configuration, drafting |
 
 ## Prompt log
 
+### Entry 0 – Company choice
+- **My prompt or instruction:** Reviewed the WAI guidelines and class tracker; asked for real SaaS firms with public CS metrics.
+- **My contribution and decision:** **Chose Freshworks Inc.** and locked it in the class tracker; set the rule that every number must be anchored to Freshworks' public filings.
+- **AI assistance:** Shortlisted firms with published NRR.
+- **Checks:** NRR 104% confirmed in the Q3 2026 earnings release.
+
 ### Entry 1 – Step 1a · Data simulation
-- **Prompt:** “Act as a CS data architect. Simulate a 100-customer Freshworks book (Freshdesk, Freshdesk Omni, Freshservice, Freddy AI) across six linked tables. Stratify 45/40/15 by SMB, mid-market and enterprise. Calibrate portfolio NRR to Freshworks' reported 104% (Q3 2026) and use current list prices. Make adoption, friction, NPS and churn correlated through a hidden customer-fit factor, so the data behaves like real CS data. Every input must be verified on freshworks.com, and real data must be used wherever it exists.”
-- **AI output:** Python simulator; six linked tables (accounts, subscriptions, usage, tickets, renewals, surveys); NRR calibrated via one expansion factor.
-- **Verification and evaluation:** Checked every price and plan against freshworks.com. Found two errors and corrected them: Copilot is available on Freshservice Pro/Enterprise; Freshservice Enterprise price is "contact sales", so $119 is a documented assumption.
-- **My decision:** Simulated instead of using a flat public churn file, because multi-product expansion and contraction must behave like a real SaaS book.
+- **My prompt or instruction:** "Act as a CS data architect. Simulate a 100-customer Freshworks book … stratify 45/40/15 … calibrate portfolio NRR to 104% … correlate adoption, friction, NPS and churn through a hidden customer-fit factor." Added: verify every input on freshworks.com.
+- **My contribution and decision:** **Designed the data brief**: segment mix, NRR anchor, correlated behaviour, real prices. Chose simulation over a flat public churn file so expansion and contraction behave like a real SaaS book.
+- **AI assistance:** Wrote the simulator and generated six linked tables.
+- **Checks:** Prices checked against freshworks.com; two plan errors found and corrected (Copilot availability; Freshservice Enterprise price marked as an assumption).
 
 ### Entry 2 – Step 1b · Cleaning
-- **Prompt:** “Simulate a realistic raw helpdesk/CRM export for this book with typical defects (duplicates, mixed date formats, out-of-range survey scores, orphan records, text-formatted numbers). Then propose a cleaning rule for each defect with its trade-off — I will approve the rules before they're applied.”
-- **AI output:** 47 defective records across 16 defect types, each with a rule, trade-off and alternative.
-- **Verification and evaluation:** Stress-tested the three highest-impact rules on the data: capping vs blanking NPS moves portfolio NPS only 25.0 → 24.6, but capping FW-C034's −1 would invent a detractor.
-- **My decision:** Approved: infer industry only from an unambiguous name keyword (flagged); take absolute value of negative resolution times (flagged); blank out-of-range NPS.
+- **My prompt or instruction:** "Simulate a realistic raw export with typical defects … propose a cleaning rule for each defect with its trade-off — I will approve the rules before they're applied."
+- **My contribution and decision:** **Approved all 16 rules**; asked for the three highest-impact rules to be re-tested, then chose: infer industry only from an unambiguous keyword (flagged), correct negative times (flagged), blank invalid NPS.
+- **AI assistance:** Produced 47 defects with rule, trade-off and alternative.
+- **Checks:** Impact tested: capping vs blanking NPS moves portfolio NPS only 25.0 → 24.6, but capping would invent a detractor.
 
 ### Entry 3 – Step 1c · Master file
-- **Prompt:** Build script re-run after cleaning decisions.
-- **AI output:** Master workbook: 100 × 36, 3,509 live formulas, calibration, cleaning log, dictionary.
-- **Verification and evaluation:** Recalculated: 0 formula errors; NRR 104.0%, GRR 87.4%, NPS 25 reproduce the calibration targets.
-- **My decision:** Live formulas over pasted values so every KPI traces back to its source rows.
+- **My prompt or instruction:** Required live formulas rather than pasted values.
+- **My contribution and decision:** **Chose auditability**: every KPI traces back to its source rows.
+- **AI assistance:** Built the formula workbook.
+- **Checks:** 3,509 formulas, 0 errors; NRR 104.0%, GRR 87.4%, NPS 25.
 
 ### Entry 4 – Step 2 · Goal map
-- **Prompt:** “Act as a B2B customer success strategist. Using stated_business_goal, segment and engagement_model from Accounts, the NPS/CSAT verbatims and the support-ticket categories, draft a customer goal map for each segment (SMB, Mid-market, Enterprise). Cover functional, economic and relational goals, each split into one superordinate goal and 2–3 subordinate goals. Tie every goal to a measurable field in the dataset, and mark which goals the data shows and which are assumed. I will decide the final map.”
-- **AI output:** Draft of 36 goals with fields, evidence and status (27 shown, 5 partly, 4 assumed).
-- **Verification and evaluation:** Independent review: cut 3, reworded 7 to be measurable, added the missing integration/stability goal (140 integration + 163 bug tickets). AI cross-check corrected figures read from the raw export and flagged three logic gaps; I reviewed its proposed fixes and accepted them.
-- **My decision:** Final map of 37 goals (32 shown, 5 partly shown). Priority: grow mid-market, protect enterprise, with a sampling caveat.
+- **My prompt or instruction:** "Act as a B2B customer success strategist … draft a customer goal map for each segment … tie every goal to a measurable field … I will decide the final map."
+- **My contribution and decision:** **Wrote my own review of the draft**: cut 3 goals, reworded 7 to be measurable, **added the missing integration/stability goal** (140 integration + 163 bug tickets) and set the two-speed priority: grow mid-market, protect enterprise.
+- **AI assistance:** Drafted 36 goals; cross-checked my review and proposed fixes for three logic gaps, which I accepted.
+- **Checks:** Final map: 37 goals (32 shown, 5 partly shown); all counts recomputed from clean data.
 
-### Entry 5 – Steps 4–5 · Metrics & weights
-- **Prompt:** “Calculate per customer: time to first value (signup to go-live), feature adoption in the first 90 days, support friction in the first 90 days (ticket volume, high/urgent share, SLA breaches) and early churn. Then calculate health-score components for value realisation, adoption, support friction and relationship (NPS, CSAT, renewal status), each normalised 0–100. Give me 2–3 weighting options with their trade-offs and show how many customers land in green, yellow and red under each. Don't pick one; I will.”
-- **AI output:** Metrics workbook; options A/B/C with zone counts at 70/50 and 75/55.
-- **Verification and evaluation:** Required a leakage-free back-test (renewal outcome removed): AUC 0.84 / 0.85 / 0.82. Caught a rounding mismatch in option C counts and had scores kept unrounded.
-- **My decision:** Option A, equal weights, green ≥ 70 / red < 50: options predict churn equally, so the simplest is easiest for CSMs; 9 red is an actionable workload.
+### Entry 5 – Steps 4–5 · Metrics and weights
+- **My prompt or instruction:** "Calculate per customer: time to first value … 90-day adoption … support friction … early churn … health components 0–100. Give me 2–3 weighting options … Don't pick one; I will."
+- **My contribution and decision:** **Chose option A, equal weights, green ≥ 70 / red < 50**: options predict churn equally, so the simplest is easiest for CSMs; 9 red is an actionable workload.
+- **AI assistance:** Computed metrics, options A/B/C and zone counts.
+- **Checks:** Leakage-free back-test AUC 0.84 / 0.85 / 0.82; rounding mismatch found and fixed.
 
 ### Entry 6 – Step 4 · Onboarding index
-- **Prompt:** Index built from the Step 4–5 metrics.
-- **AI output:** Onboarding effectiveness index: book 65.1; churned 39.1 vs expanded 75.2.
-- **Verification and evaluation:** Flagged a limitation: a signup-based 90-day window penalises enterprises that go live after day 90 (4 of 15).
-- **My decision:** Equal weights, so no component can hide a problem in another.
+- **My prompt or instruction:** Index to use the four guideline metrics.
+- **My contribution and decision:** **Set equal weights** so no component can hide a problem in another; noted churned 39 vs expanded 75 as proof it works.
+- **AI assistance:** Computed the index and bands.
+- **Checks:** Limitation logged: 4 of 15 enterprises go live after day 90.
 
 ### Entry 7 – Step 3 · Customer value
-- **Prompt:** No AI for the logic (guideline). AI supplied only a blank field list.
-- **AI output:** Arithmetic only: my specification applied to 100 customers.
-- **Verification and evaluation:** Checked segment means and missing-value re-weighting (26 relationship, 4 experienced).
-- **My decision:** My own fields and weights for expected, experienced and relationship value; kept expected value as "upfront commitment".
+- **My prompt or instruction:** **No AI** for the logic (guideline).
+- **My contribution and decision:** **Designed the full value model myself**: fields and weights for expected, experienced and relationship value, min-max scaling and missing-value re-weighting.
+- **AI assistance:** Arithmetic only, applying my specification.
+- **Checks:** Segment means and 30 re-weighted cases checked.
 
 ### Entry 8 – Step 5 · Dashboard
-- **Prompt:** “Make the dashboard interactive so weights and cut-offs can be changed live; publish on GitHub Pages.”
-- **AI output:** Interactive dashboard: weight sliders, presets, seven views, customer drill-down.
-- **Verification and evaluation:** Tested in headless Chrome: 0 errors; zone counts for every preset match the Python output.
-- **My decision:** Default set to my chosen model; presets B and C kept for sensitivity.
+- **My prompt or instruction:** "Make the dashboard interactive so the professor can change weights and cut-offs live; publish it on GitHub."
+- **My contribution and decision:** **Set the requirement** (live sensitivity testing, public link) and the default model (my option A).
+- **AI assistance:** Coded the dashboard and published it.
+- **Checks:** Tested: 0 errors; every preset matches the workbook.
 
 ### Entry 9 – Workflow · HubSpot
-- **Prompt:** Build the health-zone recovery workflow in HubSpot from the scored customer file.
-- **AI output:** Custom properties, import of 92 active customers, branching recovery workflow.
-- **Verification and evaluation:** Verified on publishing: 43 enrolled (34 yellow, 9 red) = model; 43 runs, 0 errors, 43 CSM tasks.
-- **My decision:** Red: 48-hour call, alert, 7-day escalation; yellow: 5-day adoption check-in.
+- **My prompt or instruction:** Build the recovery workflow in HubSpot from my zone model.
+- **My contribution and decision:** **Set up the HubSpot account and trial**; workflow triggers follow my zone cut-offs and escalate below my red threshold (50).
+- **AI assistance:** Configured properties, import and workflow steps.
+- **Checks:** 43 accounts enrolled (34 yellow, 9 red) = model; 0 errors; 43 CSM tasks.
 
 ### Entry 10 – Step 6 · Strategy
-- **Prompt:** No AI for the strategy (guideline). AI supplied only customer facts.
-- **AI output:** Arithmetic only: improvement model re-scoring my recovery targets.
-- **Verification and evaluation:** Model showed targets lift health 7–16 points but none reaches green.
-- **My decision:** My diagnoses, playbooks and targets for 4 at-risk accounts and 1 green account; kept targets and added a Phase 2.
+- **My prompt or instruction:** **No AI** for the strategy (guideline).
+- **My contribution and decision:** **Wrote all diagnoses, playbooks, interventions and targets** for 4 at-risk accounts and 1 green account; after the model test, **kept my targets and added a Phase 2**.
+- **AI assistance:** Arithmetic only: re-scored my targets (improvement model).
+- **Checks:** Targets lift health 7–16 points; none reaches green, hence Phase 2.
 
-### Entry 11 – Report & deck
-- **Prompt:** “Draft the report and presentation from my decisions and the logged outputs, in the course format.”
-- **AI output:** Draft text, figures, appendices, slides and speaker notes.
-- **Verification and evaluation:** Checked every figure against the workbooks; verified references against SEC filings and publishers; checked the 8-page limit.
-- **My decision:** Reviewed and approved the final text; my judgements are quoted verbatim.
+### Entry 11 – Report and presentation
+- **My prompt or instruction:** Set the format (course sample style), the structure and the video length.
+- **My contribution and decision:** **Wrote all judgement statements**; reviewed the drafts, asked for a professor-style review and approved the final text.
+- **AI assistance:** Drafted prose, figures, slides and speaker notes from my decisions.
+- **Checks:** Figures checked against workbooks; references checked against SEC filings and publishers; 8-page limit checked.
 
-## My judgement statements (written without AI)
+## My judgement statements
 - **Health-score weights:** “Since all three weighting options give almost the same AUC (0.82 to 0.85), tweaking the weights doesn't really improve churn prediction, so 25% each keeps the score simple and easy to explain to CSMs. The 70/50 cutoffs also give a realistic workload—9 red accounts to jump on right away and 34 yellow ones to watch, instead of flagging half the book as an emergency.”
 - **Onboarding weights:** “Each metric captures a different piece of onboarding—how fast they go live, whether they actually use features, how much friction they hit, and early drop-off—so none of them should hide a problem in another. Equal weights keep it balanced, and the gap between churned (39) and expanded (75) accounts shows it already separates good onboarding from bad.”
+- **Segment priority:** “Mid-market should be the main growth focus because it has the strongest NRR at 126%… Enterprise can't be ignored on retention since just 15 accounts hold two-thirds of the sample ARR at 97% NRR.”
 - **Recovery sequencing:** “Fixing SLA breaches and getting seats active has to come first because customers won't adopt extra features or raise their NPS/CSAT while daily support is broken and half the team isn't even logging in.”

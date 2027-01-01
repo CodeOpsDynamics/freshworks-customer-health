@@ -212,19 +212,19 @@ const refSec = [
 const L = JSON.parse(fs.readFileSync('logbook.json'));
 const logSec = [
   new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: [new TextRun({ text: 'Prompt logbook', font: F })] }),
-  P('**Tool:** Claude (Anthropic). **Principle:** AI for simulation, computation and drafting; every decision, the customer value logic (Step 3) and the strategy (Step 6) are my own. Each entry records the prompt, the output, how I verified it and what I decided. The complete logbook with full prompts is in the repository (docs/WAI_Prompt_Logbook.md).'),
-  cap('Table L1. AI-use compliance by step'),
-  table([['Step', 2000], ['AI role', 3300], ['My judgement', 3726]], [
-    ['1 Data', 'Simulated data, proposed cleaning rules', 'Verified inputs, approved each rule'],
-    ['2 Goals', 'Drafted goal map, cross-checked my review', 'Cut, reworded and added goals; set priority'],
-    ['3 Value', '**None** (arithmetic only)', 'Entire value logic and weights'],
-    ['4–5 Onboarding, health', 'Computed metrics and weighting options', 'Chose weights and cut-offs after back-test'],
-    ['6 Strategy', '**None** (arithmetic only)', 'All diagnoses, playbooks and targets'],
-    ['Workflow, dashboard, report', 'Built and drafted from my decisions', 'Verified outputs; approved final text'],
+  P('**Tool:** Claude (Anthropic). **How I worked:** I wrote the prompts, set every requirement, made every decision, designed the customer value logic (Step 3) and the recovery strategy (Step 6), and wrote all judgement statements. AI was used as an assistant for simulation, computation, coding and drafting. Each entry shows my prompt, my contribution, the AI\'s assistance and the checks applied. The full logbook is in the repository (docs/WAI_Prompt_Logbook.md).'),
+  cap('Table L1. Contribution by step'),
+  table([['Step', 1900], ['My contribution', 4326], ['AI assistance', 2800]], [
+    ['1 Data', 'Data brief, NRR anchor, verification rule; approved all 16 cleaning rules', 'Simulation code; defect list'],
+    ['2 Goals', 'Independent review: cut, reworded and added goals; segment priority', 'First draft; consistency check'],
+    ['3 Value', '**Entire value model** (fields, weights, method)', '**None** (arithmetic only)'],
+    ['4–5 Onboarding, health', 'Weights, cut-offs, choice of option A after back-test', 'Metric calculation; options'],
+    ['6 Strategy', '**All diagnoses, playbooks, targets, Phase 2, green plan**', '**None** (arithmetic only)'],
+    ['Workflow, dashboard, report', 'Requirements, HubSpot set-up, format, judgements, final approval', 'Code, configuration, drafting'],
   ], { size: 18 }),
   gap(60),
   cap('Table L2. Prompt log'),
-  table([['#', 380], ['Step', 1120], ['Prompt', 2050], ['AI output', 1600], ['Verification and evaluation', 2000], ['My decision', 1876]], L, { size: 16 }),
+  table([['#', 360], ['Step', 1060], ['My prompt or instruction', 2020], ['My contribution and decision', 2280], ['AI assistance', 1420], ['Checks', 1886]], L, { size: 16 }),
 ];
 
 // ---------------- APPENDIX INDEX ----------------
