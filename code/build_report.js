@@ -215,7 +215,7 @@ const refSec = [
 const L = JSON.parse(fs.readFileSync('logbook.json'));
 const logSec = [
   new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: [new TextRun({ text: 'Prompt logbook', font: F })] }),
-  P('**Tool:** Claude (Anthropic). **How I worked:** I wrote the prompts, set every requirement, made every decision, designed the customer value logic (Step 3) and the recovery strategy (Step 6), and wrote all judgement statements. AI was used as an assistant for simulation, computation, coding and drafting. Each entry shows my prompt, my contribution, the AI\'s assistance and the checks applied. The full logbook is in the repository (docs/WAI_Prompt_Logbook.md).'),
+  P('**Tool:** Claude (Anthropic). **How I worked:** I wrote the prompts, set every requirement, made every decision, designed the customer value logic (Step 3) and the recovery strategy (Step 6), and wrote all judgement statements. AI was used as an assistant for simulation, computation, coding and drafting. Each entry shows my prompt, my contribution, the AI\'s assistance and the checks applied. Quoted prompts are verbatim; ~Summary of my brief~ marks instructions I gave over several messages. The full logbook is in the repository (docs/WAI_Prompt_Logbook.md).'),
   cap('Table L1. Contribution by step'),
   table([['Step', 1900], ['My contribution', 4326], ['AI assistance', 2800]], [
     ['1 Data', 'Data brief, NRR anchor, verification rule; approved all 16 cleaning rules', 'Simulation code; defect list'],

@@ -1,7 +1,7 @@
 # Prompt Logbook – LCSAI WAI
 **Himanshu Rai (XW013-25) · Freshworks Inc. · Tool: Claude (Anthropic)**
 
-**How I worked:** I wrote the prompts, set every requirement, made every decision, designed the customer value logic (Step 3) and the recovery strategy (Step 6), and wrote all judgement statements. AI was used as an assistant for simulation, computation, coding and drafting.
+**How I worked:** I wrote the prompts, set every requirement, made every decision, designed the customer value logic (Step 3) and the recovery strategy (Step 6), and wrote all judgement statements. AI was used as an assistant for simulation, computation, coding and drafting. Quoted prompts are verbatim; *Summary of my brief* marks instructions I gave over several messages.
 
 ## Contribution by step
 
@@ -65,28 +65,28 @@
 - **Checks:** Segment means and 30 re-weighted cases checked.
 
 ### Entry 8 – Step 5 · Dashboard
-- **My prompt or instruction:** "Make the dashboard interactive so the professor can change weights and cut-offs live; publish it on GitHub."
-- **My contribution and decision:** **Set the requirement** (live sensitivity testing, public link) and the default model (my option A).
-- **AI assistance:** Coded the dashboard and published it.
-- **Checks:** Tested: 0 errors; every preset matches the workbook.
+- **My prompt or instruction:** *Summary of my brief:* "Build an interactive health-score dashboard that the professor can stress-test: weights and zone cut-offs must be adjustable live, with the effect on zones visible at once; open on my chosen model (option A, 70/50); host it on GitHub Pages so it stays accessible after submission."
+- **My contribution and decision:** **Defined the dashboard brief** (live sensitivity testing, public hosting, my model as the default) and **reviewed the views** before publishing.
+- **AI assistance:** Coded and published the dashboard; added presets, back-test AUC and customer drill-down.
+- **Checks:** Tested: 0 errors; zone counts for every preset match the workbook.
 
 ### Entry 9 – Workflow · HubSpot
-- **My prompt or instruction:** Build the recovery workflow in HubSpot from my zone model.
-- **My contribution and decision:** **Set up the HubSpot account and trial**; workflow triggers follow my zone cut-offs and escalate below my red threshold (50).
-- **AI assistance:** Configured properties, import and workflow steps.
-- **Checks:** 43 accounts enrolled (34 yellow, 9 red) = model; 0 errors; 43 CSM tasks.
+- **My prompt or instruction:** *Summary of my brief:* "Build a health-zone recovery workflow in HubSpot from my zone model: load the 92 scored accounts, enrol every yellow and red account, create CSM tasks, and keep evidence that survives the 14-day trial."
+- **My contribution and decision:** **Set up the HubSpot account and trial**; triggers use my 70/50 cut-offs; **reviewed and approved the design** (red: 48-hour call → alert → 7-day re-check → escalation below 50; yellow: 5-day check-in); **flagged the trial-expiry risk**, so run evidence was captured.
+- **AI assistance:** Configured properties, the import and the workflow steps.
+- **Checks:** 43 accounts enrolled (34 yellow, 9 red) = model; 0 errors; 43 CSM tasks; screenshots archived.
 
 ### Entry 10 – Step 6 · Strategy
-- **My prompt or instruction:** **No AI** for the strategy (guideline).
-- **My contribution and decision:** **Wrote all diagnoses, playbooks, interventions and targets** for 4 at-risk accounts and 1 green account; after the model test, **kept my targets and added a Phase 2**.
-- **AI assistance:** Arithmetic only: re-scored my targets (improvement model).
-- **Checks:** Targets lift health 7–16 points; none reaches green, hence Phase 2.
+- **My prompt or instruction:** **Written independently** (guideline: no AI). AI used only afterwards to stress-test my targets.
+- **My contribution and decision:** **Wrote every diagnosis, playbook, intervention and target** for 4 at-risk accounts and 1 green advocate; after the test, **kept my targets and sequenced a Phase 2** (feature workshops, ROI review, re-survey).
+- **AI assistance:** Arithmetic only: re-scored my targets, holding other inputs constant.
+- **Checks:** Targets lift health 7–16 points; three accounts leave red; none reaches green, hence Phase 2.
 
 ### Entry 11 – Report and presentation
-- **My prompt or instruction:** Set the format (course sample style), the structure and the video length.
-- **My contribution and decision:** **Wrote all judgement statements**; reviewed the drafts, asked for a professor-style review and approved the final text.
+- **My prompt or instruction:** *Summary of my brief:* "Follow Prof. Saxena's WAI guidelines first and the institute's WAI policy second; use the course sample format; keep Part A to pages 1–5 and Part B to 6–8; prepare a deck with and without speaker notes; then review everything as a professor would."
+- **My contribution and decision:** **Set the structure, format and length limits; wrote all judgement statements**; reviewed each draft and required a professor-style audit, then **approved the final text**.
 - **AI assistance:** Drafted prose, figures, slides and speaker notes from my decisions.
-- **Checks:** Figures checked against workbooks; references checked against SEC filings and publishers; 8-page limit checked.
+- **Checks:** Figures checked against the workbooks; references checked against SEC filings and publishers; page limits checked.
 
 ## My judgement statements
 - **Health-score weights:** “Since all three weighting options give almost the same AUC (0.82 to 0.85), tweaking the weights doesn't really improve churn prediction, so 25% each keeps the score simple and easy to explain to CSMs. The 70/50 cutoffs also give a realistic workload—9 red accounts to jump on right away and 34 yellow ones to watch, instead of flagging half the book as an emergency.”
