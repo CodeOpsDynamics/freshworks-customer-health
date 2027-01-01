@@ -99,3 +99,8 @@ Rule followed: each entry records the prompt exactly as sent, what the AI produc
 - **AI output:** report (.docx/.pdf), appendices 3.5 and 3.6, figures, video script. References checked against SEC filings and publisher pages.
 - **Rules applied:** judgement quotes and Step 3/6 content unchanged in meaning; Step 6 shortened in the body, full in Appendix 3.6.
 - **Student review:** to read and approve before submission.
+
+## Entry 12 – Final formatting (1 Jan 2027)
+- **Instruction:** "Video I'll record; you do everything else. Use the sample files' format (green colour etc.) for the report and PPT." The problem-statement wording stays as drafted.
+- **AI output:** report restyled to the course sample format (green double page border, header/footer, IIM Ranchi cover, green Key insight and My judgement boxes, Part B "Workflow and Dashboard (Pages 6–8)" with sections A–F); charts recoloured navy/gold; CSAT/NPS-by-zone chart added (NPS +65 / 0 / −88; CSAT 81 / 62 / 48); appendices bordered; deck charts regenerated.
+- **Checks:** Part A still pages 1–5, Part B pages 6–8.
